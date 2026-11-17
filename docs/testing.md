@@ -1,7 +1,7 @@
 # Testing
 
 ```sh
-npm test              # run everything (273 tests, ~30s)
+npm test              # run everything (274 tests, ~35s)
 npm test -- export    # run only tests matching "export" (file, suite or test name)
 ```
 
@@ -80,6 +80,7 @@ A third, `h.scratchWiki()`, boots a **fresh, unshared** wiki every call. It is f
 
 - **Assert invariants, not counts.** The snapshot will be refreshed. "No service is titled `NN …`" survives that; "there are 60 services" does not. Where an exact value is needed, pin it to a named tiddler and add a test that fails loudly if that tiddler disappears.
 - **A named period is a count in disguise.** The August 2026 refresh broke three tests this way: one expected a tiddler to be tagged exactly `April, Mai`, and two created a review for a month NHN had since filed, so creation was correctly refused and the test failed on data rather than on behaviour. Creation tests now ask `freePeriod` (in `forms.test.js`) for a month the snapshot does not cover; ordering and multi-value cases moved to fixtures, which the snapshot cannot move under.
+- **Don't borrow dirt from the snapshot.** The November 2026 refresh broke twelve tests, and most of them for one reason. NHN had cleaned up exactly what the tests relied on finding: the last casing drift, the last draft of a live tiddler, the last reviews under a retired governance tag. The other failures were values NHN maintain and that changed: service IDs renumbered, Power BI links filled in, the template reworded. A test of a clean-up feature now seeds its own mess, on a `scratchWiki` when the page's buttons will rewrite it. A value read from a service is read in the test, not hardcoded. Two of the failures were real test bugs that only clean data exposed. A count that matched the bulk button only while no service stored a link, and a ToDo helper that left out the seed the page passes. Treat a "this proves nothing" guard firing as a prompt to make the test self-sufficient, not to find another tiddler that happens to be dirty.
 - **Set `currentTiddler` through the helper.** Functions read it from the widget scope; piping a title in via `[[X]function[f]]` does *not* set it. `w.project()` handles this.
 - **Say what broke in the message.** `assert.ok(cond, "…")` costs one line and saves reading the filter back.
 - **Own your fixtures.** A test that edits a snapshot tiddler depends on whatever that tiddler happens to contain, and leaves it changed for whatever runs next. Build what you need through the real creation path, and restore or discard it in a `finally`.

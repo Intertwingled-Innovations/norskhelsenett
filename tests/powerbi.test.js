@@ -57,7 +57,9 @@ h.suite("Business review template");
 
 /*
 The template is content, not plugin code, so nothing else notices if a refresh of
-the snapshot brings the old one back. The wording is NHN's; pin the sections in order, and that the old questions are gone.
+the snapshot brings the old one back. The wording is NHN's own: the September 2026
+rewording, as revised on the live wiki by November 2026. Pin the sections in order,
+and that the old questions are gone.
 */
 h.test("the template is the one NHN specified", function() {
 	var w = h.wiki(),
@@ -65,18 +67,18 @@ h.test("the template is the one NHN specified", function() {
 		expected = [
 			"! Hovedtrekk og endringer",
 			"Beskriv hovedtrekk og endringer på tjenesten",
-			"''Forretningsmessig endring (1=ingen, 2=liten, 3=større)''",
-			"Konsekvens av forretningsmessig endring:",
+			"//Angi nivået på den forretningsmessige endringen: 1 = ingen, 2 = liten, 3 = større, og kontroller at tiddleren er tagget med riktig nivå//",
+			"Konsekvens av forretningsmessig endring: Beskriv kort hvilke konsekvenser endringen har eller forventes å få.",
 			"! Prognose på penger og ressurser",
 			"* Finansieringskilde:",
 			"* Ramme for året (disponible midler):",
 			"* Budsjett for året:",
 			"* Årsprognose:",
-			"* Runrate for året: (forklar eventuelle avvik fra årsprognose)",
+			"* Run rate for året: (forklar eventuelle avvik fra årsprognose)",
 			"* Redegjør for status opp mot prognoser og økonomiske rammer for de oppgavene vi skal levere.",
 			"* Status ressursbehov/kapasitet:",
 			"* Andre opplysninger som bør nevnes:",
-			"Link til økonomirapport i powerbi:"
+			"Link til økonomirapport i powerbi"
 		],
 		at = -1;
 	expected.forEach(function(line) {
@@ -84,7 +86,7 @@ h.test("the template is the one NHN specified", function() {
 		assert.ok(next > at, "the template lacks, or misorders, \"" + line + "\"");
 		at = next;
 	});
-	assert.equal(text.trim().split("\n").pop(), "Link til økonomirapport i powerbi:",
+	assert.equal(text.trim().split("\n").pop(), "Link til økonomirapport i powerbi",
 		"the link line must end the template, since the seeded link is appended after it");
 	assert.ok(text.indexOf("Hvordan finansieres tjenesten?") === -1, "the old questions are still in the template");
 });
@@ -504,12 +506,25 @@ h.test("the source map agrees with the per-service source for every service", fu
 
 h.test("Tjenesteeiere counts and lists the suggestions from the map", function() {
 	var w = h.wiki(),
-		found = suggested(sourceMap(w).map),
+		map = sourceMap(w).map,
+		found = suggested(map),
+		// The bulk button only offers what it would fill in: a suggestion for a
+		// service with no valid stored link. Until services started storing links
+		// (November 2026) that was every suggestion, which hid the difference.
+		missing = Object.keys(map).filter(function(s) {
+			return map[s] && w.filter("[function[nhn-powerbi-url],<s>]", {s: s}).length === 0;
+		}).length,
 		services = w.filter("[function[nhn-services]count[]]")[0] | 0,
 		html = w.render("{{Tjenesteeiere}}"),
+		text = html.replace(/<[^>]+>/g, ""),
 		rows = html.split("<tr").filter(function(r) { return r.indexOf("nhn-powerbi-input") !== -1; });
-	assert.ok(new RegExp(found + "(&#32;|\\s)*tjenester uten lenke har et forslag").test(html.replace(/<[^>]+>/g, "")),
-		"the bulk button does not count " + found + " suggestions");
+	assert.ok(missing < found, "every suggested service lacks a stored link, so this cannot tell the two counts apart");
+	if(missing > 0) {
+		assert.ok(new RegExp(missing + "(&#32;|\\s)*tjenester uten lenke har et forslag").test(text),
+			"the bulk button does not count " + missing + " suggestions for services without a link");
+	} else {
+		assert.ok(!/tjenester uten lenke har et forslag/.test(text), "a bulk button with nothing to fill in");
+	}
 	assert.equal(rows.length, services, "the page does not show one row per service");
 	assert.equal(rows.filter(function(r) { return /nhn-powerbi-source/.test(r); }).length, found,
 		"the rows do not show " + found + " suggestions");
@@ -570,11 +585,16 @@ h.test("a snapshot service with no stored link shows its suggestion", function()
 	var w = h.wiki(),
 		service = "Autentisering og autorisasjon",
 		sm = sourceMap(w),
-		source = sm.map[service],
-		html = header(w, service);
+		source = sm.map[service];
 	assert.ok(source, service + " has no suggestion in the snapshot, so pick another service");
-	assert.ok(!w.$tw.wiki.getTiddler(service).fields.powerbi, service + " now has a stored link, so pick another service");
-	var period = w.project("nhn-month", source)[0].toLowerCase() + " " + w.project("nhn-year", source)[0];
-	assert.ok(/forslag fra/.test(html) && html.indexOf(period) !== -1,
-		"expected a suggestion from " + period + ": " + html.replace(/<[^>]+>/g, " "));
+	// NHN fill in stored links as they go (this one has had one since November
+	// 2026), so the stored link is lifted for the test rather than relied on to
+	// be absent. The suggestion comes from the reviews, which are left alone.
+	withFields(w, service, {powerbi: undefined, "powerbi-tekst": undefined}, function() {
+		assert.ok(!w.$tw.wiki.getTiddler(service).fields.powerbi, "the stored link was not lifted");
+		var html = header(w, service),
+			period = w.project("nhn-month", source)[0].toLowerCase() + " " + w.project("nhn-year", source)[0];
+		assert.ok(/forslag fra/.test(html) && html.indexOf(period) !== -1,
+			"expected a suggestion from " + period + ": " + html.replace(/<[^>]+>/g, " "));
+	});
 });

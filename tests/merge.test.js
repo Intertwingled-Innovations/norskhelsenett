@@ -30,6 +30,22 @@ function drop(w, titles) {
 	titles.forEach(function(t) { w.$tw.wiki.deleteTiddler(t); });
 }
 
+/*
+Two casing families with a clear majority spelling each, for the page-level tests.
+The snapshot used to supply these, but NHN merged the last of their drift by hand
+before the November 2026 export, and real drift will come and go with every
+refresh. Call this on a scratch wiki only: the page's buttons rewrite whatever drift
+they find, real or synthetic.
+*/
+function seedDrift(w) {
+	[["Test Familie 1", "[[Test Familie]]"], ["Test Familie 2", "[[Test Familie]]"],
+		["Test Familie 3", "[[Test familie]]"],
+		["Test Annen 1", "[[Test ANNEN]]"], ["Test Annen 2", "[[Test ANNEN]]"],
+		["Test Annen 3", "[[Test Annen]]"]].forEach(function(pair) {
+		w.addTiddler({title: pair[0], tags: pair[1]});
+	});
+}
+
 h.suite("Tag merging");
 
 h.test("forms-merge-tags moves every tiddler onto the kept spelling", function() {
@@ -312,11 +328,13 @@ a button per variant instead of per family, or one that names the loser as the
 tag to keep. Rendering is the only thing that notices.
 */
 h.test("Anomalier offers one merge button per family, naming the target", function() {
-	var w = h.wiki(),
-		html = w.render("{{Anomalier}}"),
+	var w = h.scratchWiki();
+	seedDrift(w);
+	var html = w.render("{{Anomalier}}"),
 		families = w.filter("[function[nhn-tag-casing-families]]"),
 		buttons = html.match(/Slå sammen til «[^»]*»/g) || [];
-	assert.ok(families.length > 0, "the snapshot has no casing drift, so this proves nothing");
+	assert.ok(families.indexOf("Test Familie") !== -1 && families.indexOf("Test ANNEN") !== -1,
+		"the seeded families were not proposed under their majority spelling: " + families.join(", "));
 	assert.equal(buttons.length, families.length,
 		"expected one merge button per family, got " + buttons.length + " for " + families.length);
 	families.forEach(function(family) {
@@ -332,8 +350,9 @@ the page's own button notices, so this test clicks all five of them in a private
 wiki and checks the tiddlers ended up on the spelling the labels advertised.
 */
 h.test("clicking the page's buttons merges onto the advertised spelling", function() {
-	var w = h.scratchWiki(),
-		plan = w.filter("[function[nhn-tag-casing-families]]").map(function(family) {
+	var w = h.scratchWiki();
+	seedDrift(w);
+	var plan = w.filter("[function[nhn-tag-casing-families]]").map(function(family) {
 			var losers = w.filter("[function[nhn-tag-merge-losers]]", {currentTiddler: family});
 			return {
 				keep: w.first("[function[nhn-tag-merge-target]]", {currentTiddler: family}),

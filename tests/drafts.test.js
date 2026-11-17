@@ -101,10 +101,14 @@ the page passing `nhn-drafts` where it means `nhn-drafts-disposable`.
 */
 h.test("clicking the page's button deletes the disposable drafts and no others", function() {
 	var w = h.scratchWiki();
-	// The August 2026 snapshot held one unsaved draft (of a tiddler never saved);
-	// the September one holds none, and the held-back half of the button needs one
+	// Both halves of the button are seeded here, not left to the snapshot. NHN
+	// tidy their drafts by hand, so an unsaved draft (August 2026) or a draft
+	// of a live tiddler (until November 2026) comes and goes between exports
 	w.addTiddler({title: "Draft of 'Test Ulagret'", "draft.of": "Test Ulagret", "draft.title": "Test Ulagret",
 		text: "Tekst som ikke finnes noe annet sted"});
+	w.addTiddler({title: "Test Utkastkilde", text: "Originalen som utkastet er laget fra"});
+	w.addTiddler({title: "Draft of 'Test Utkastkilde'", "draft.of": "Test Utkastkilde", "draft.title": "Test Utkastkilde",
+		text: "Originalen som utkastet er laget fra, med en endring"});
 	var disposable = w.filter("[function[nhn-drafts-disposable]]"),
 		unsaved = w.filter("[function[nhn-drafts-unsaved]]"),
 		origins = disposable.map(function(title) {

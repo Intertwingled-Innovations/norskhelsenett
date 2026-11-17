@@ -151,7 +151,11 @@ h.test("the review form reproduces the naming convention", function() {
 		var tags = w.filter("[<t>tags[]sort[]]", {t: made});
 		assert.deepEqual(tags, ["2026", "Autentisering og autorisasjon", "Divisjon Helsepersonell",
 			"Forretningsmessig endring:2", p.month, "Styring", "Styring Ekstern tjeneste"].sort());
-		assert.equal(w.$tw.wiki.getTiddler(made).fields.TjenesteID, "40031");
+		// The ID is read off the service, so the test does too: NHN renumber their
+		// services from time to time (40031 became 30000087 in November 2026)
+		var serviceId = w.$tw.wiki.getTiddler("Autentisering og autorisasjon").fields.TjenesteID;
+		assert.ok(serviceId, "the service has no TjenesteID, so this proves nothing");
+		assert.equal(w.$tw.wiki.getTiddler(made).fields.TjenesteID, serviceId);
 		assert.equal(w.$tw.wiki.getTiddler(made).fields.type, "text/vnd.tiddlywiki");
 		assert.ok(!w.exists(state), "the form was not cleared after creating");
 	} finally {
@@ -193,7 +197,12 @@ h.test("the body is seeded from the template", function() {
 			// the definition finds the template by its `mal` tag, not by title,
 			// so renaming the template cannot break seeding
 			template = w.$tw.wiki.getTiddlerText(w.filter("[function[nhn-template-text]]")[0]);
-		assert.equal(text, template, "the new review did not start from the template");
+		// A prefix, not equality: a service with a Power BI link gets that link
+		// appended, which powerbi.test.js pins. This one has had a link since
+		// November 2026.
+		assert.ok(template && template.trim(), "there is no template text, so this proves nothing");
+		assert.equal(text.slice(0, template.trim().length), template.trim(),
+			"the new review did not start from the template");
 		// but it must not inherit the template's `mal` tag, or it would look like a template
 		assert.deepEqual(w.project("nhn-kind", made), ["review"]);
 	} finally {
@@ -355,14 +364,44 @@ it shows up — as a tag quietly disappearing.
 */
 h.test("opening and saving without changes leaves the tiddler alone", function() {
 	var w = h.fixtureWiki(),
+		target = "03 Autentisering og autorisasjon - hovedtrekk og endringer mars 2026";
+	var original = w.$tw.wiki.getTiddler(target);
+	// Start from a review whose stored ID agrees with its service. One that
+	// lags behind is brought up to date by the save, which is pinned below.
+	w.$tw.wiki.setText(target, "TjenesteID", null,
+		w.$tw.wiki.getTiddler("Autentisering og autorisasjon").fields.TjenesteID);
+	try {
+		var before = tagsOf(w, target),
+			fieldsBefore = JSON.stringify(w.$tw.wiki.getTiddler(target).fields.TjenesteID),
+			form = open(w, REVIEW, target);
+		form.save();
+		assert.deepEqual(tagsOf(w, target), before, "a round trip through the form changed the tags");
+		assert.equal(JSON.stringify(w.$tw.wiki.getTiddler(target).fields.TjenesteID), fieldsBefore);
+		assert.ok(w.exists(target), "the tiddler was renamed by a no-op save");
+	} finally {
+		w.$tw.wiki.addTiddler(original);
+	}
+});
+
+/*
+`TjenesteID` is derived from the service, not asked for, so a save writes the
+service's current ID. In November 2026 NHN renumbered almost every service
+(400xx to 300000xx) and left the reviews holding the old numbers. Saving one
+through the form brings it into line, just as it normalises a drifted month tag.
+*/
+h.test("a save brings a stale TjenesteID into line with its service", function() {
+	var w = h.fixtureWiki(),
 		target = "03 Autentisering og autorisasjon - hovedtrekk og endringer mars 2026",
-		before = tagsOf(w, target),
-		fieldsBefore = JSON.stringify(w.$tw.wiki.getTiddler(target).fields.TjenesteID),
-		form = open(w, REVIEW, target);
-	form.save();
-	assert.deepEqual(tagsOf(w, target), before, "a round trip through the form changed the tags");
-	assert.equal(JSON.stringify(w.$tw.wiki.getTiddler(target).fields.TjenesteID), fieldsBefore);
-	assert.ok(w.exists(target), "the tiddler was renamed by a no-op save");
+		current = w.$tw.wiki.getTiddler("Autentisering og autorisasjon").fields.TjenesteID,
+		original = w.$tw.wiki.getTiddler(target);
+	w.$tw.wiki.setText(target, "TjenesteID", null, "40031");
+	try {
+		assert.notEqual(current, "40031", "the service still has its old ID, so this proves nothing");
+		open(w, REVIEW, target).save();
+		assert.equal(w.$tw.wiki.getTiddler(target).fields.TjenesteID, current);
+	} finally {
+		w.$tw.wiki.addTiddler(original);
+	}
 });
 
 /*

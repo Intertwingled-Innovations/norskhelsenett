@@ -189,21 +189,31 @@ h.test("the governance and service-type tags introduced in September 2026 are re
 
 /*
 The clean-up renamed the service types but left the reviews written under the
-old names as they were: 167 tiddlers still carry `Styring Tiltak` and 24 the old
-spelling `Styring Satsning for fart`. Dropping either from the recognised list
-would silently remove those reviews from the review tree, both extracts, the
-ToDo history and archiving.
+old names as they were: in September 2026, 167 tiddlers carried `Styring Tiltak`
+and 24 the old spelling `Styring Satsning for fart`. NHN had retagged them all
+by November. The retired spellings stay recognised all the same, so a review
+under one (an old export imported back, a copy of an old review) still shows
+up in the review tree, both extracts, the ToDo history and archiving, and
+Anomalier can find it and move it on. The snapshot no longer has any, so the
+reviews are synthetic.
 */
 h.test("reviews tagged a retired governance spelling stay recognised", function() {
-	var w = h.wiki(),
-		all = w.filter("[function[nhn-reviews-all]]");
-	["Styring Tiltak", "Styring Satsning for fart"].forEach(function(tag) {
-		var tagged = w.filter("[[" + tag + "]tagging[]] :filter[function[nhn-has-month]] -[function[nhn-excluded]]");
-		assert.ok(tagged.length > 0, "no review carries " + tag + " any more; once NHN have retagged them the entry can go");
-		tagged.forEach(function(title) {
-			assert.ok(all.indexOf(title) !== -1, title + " carries " + tag + " but is no longer a review");
-		});
+	var w = h.fixtureWiki(),
+		made = [];
+	["Styring Tiltak", "Styring Satsning for fart"].forEach(function(tag, i) {
+		var title = "Test Gjennomgang Utgått Styringstagg " + (i + 1);
+		w.addTiddler({title: title, tags: "[[" + tag + "]] 2025 Mars [[Test Tjeneste Med Eier]]",
+			text: "Skrevet under et utgått styringsnavn"});
+		made.push(title);
 	});
+	try {
+		var all = w.filter("[function[nhn-reviews-all]]");
+		made.forEach(function(title) {
+			assert.ok(all.indexOf(title) !== -1, title + " carries a retired governance tag but is not a review");
+		});
+	} finally {
+		made.forEach(function(t) { w.$tw.wiki.deleteTiddler(t); });
+	}
 });
 
 h.suite("Extract filtering");

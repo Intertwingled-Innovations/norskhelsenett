@@ -122,12 +122,18 @@ table built inside a `$list` into a single row, so ten variants rendered as one
 line of run-together cells while every underlying filter was correct.
 */
 h.test("Anomalier lists what its detectors find", function() {
-	var w = h.wiki(),
-		html = w.render("{{Anomalier}}"),
+	// NHN clear casing drift and drafts by hand between exports (the November
+	// 2026 one had no drift at all), so the page gets something to show: three
+	// spellings of one tag, enough to see rows collapse, and a draft.
+	var w = h.scratchWiki();
+	[["Test Avvik 1", "[[Test Avvik]]"], ["Test Avvik 2", "[[Test avvik]]"], ["Test Avvik 3", "[[Test AVVIK]]"]]
+		.forEach(function(pair) { w.addTiddler({title: pair[0], tags: pair[1]}); });
+	w.addTiddler({title: "Draft of 'Test Avvik 1'", "draft.of": "Test Avvik 1", "draft.title": "Test Avvik 1"});
+	var html = w.render("{{Anomalier}}"),
 		drift = w.filter("[function[nhn-tag-casing-drift]]"),
 		drafts = w.filter("[function[nhn-drafts]]");
-	assert.ok(drift.length > 0 && drafts.length > 0,
-		"the snapshot has no casing drift or no drafts, so this proves nothing");
+	assert.ok(drift.length >= 3 && drafts.indexOf("Draft of 'Test Avvik 1'") !== -1,
+		"the seeded drift or draft was not detected, so this proves nothing");
 	// One row per variant, plus the header — not one row holding all of them
 	var rows = (html.match(/<tr/g) || []).length;
 	assert.ok(rows >= drift.length + 1,

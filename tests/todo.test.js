@@ -24,7 +24,11 @@ function period(wiki, year, month, priorTitles) {
 		"todo-year-items": wiki.$tw.utils.stringifyList(yearReviews),
 		"todo-prior-items": wiki.$tw.utils.stringifyList(priorTitles || []),
 		"todo-attribution": "nhn-review-service",
-		"todo-template": wiki.filter("[function[nhn-template-text]]")[0]
+		"todo-template": wiki.filter("[function[nhn-template-text]]")[0],
+		// as the page passes it: a new review is the template plus its service's
+		// Power BI link, so without the seed an untouched one reads as written
+		// whenever the service has a stored link
+		"todo-seed": "nhn-review-seed-of"
 	});
 }
 
