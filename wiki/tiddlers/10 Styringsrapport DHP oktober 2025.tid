@@ -1,5 +1,5 @@
 created: 20251027145156704
-modified: 20260212140324750
+modified: 20261029081327671
 revision: 0
 tags: [[Divisjon Helsepersonell]] Styring [[Oppsummering styring]] 2025 Oktober
 title: 10 Styringsrapport DHP oktober 2025
@@ -96,17 +96,34 @@ Vedlagt en oversikt over tiltakene:
 
 
 
-! Oppfølging pr. Tiltak
+! Oppfølging Eksterne tjenester
 
-<<list-links filter:"[tag[Styring Tiltak]tag[Oktober]tag[2025]]">>
+!!!Satsing for fart finansiert av NHN
+
+<<list-links filter:"[tag[Styring Satsing for fart]tag[Oktober]tag[2025]]">>
+
+
+
+!!! Oppgaver finansiert av HOD
+
+<<list-links filter:"[tag[Styring Oppgaver fra HOD]tag[Oktober]tag[2025]]">>
+
+
+!!! Eksterne tjenester finansiert over forskrift og tjenestepris
+<<list-links filter:"[tag[Styring Ekstern tjeneste]tag[Oktober]tag[2025]]">>
+
+
+
+
+!!! Relaterte tjenester finansiert over forskrift
+
+<<list-links filter:"[tag[Styring Relatert tjeneste]tag[Oktober]tag[2025]]">>
+
 
 ! Oppfølging pr. Intern tjeneste
 
 <<list-links filter:"[tag[Styring Intern tjeneste]tag[Oktober]tag[2025]]">>
 
-! Oppfølging pr. Ekstern tjeneste
-
-<<list-links filter:"[tag[Styring Ekstern tjeneste]tag[Oktober]tag[2025]]">>
 
 
 

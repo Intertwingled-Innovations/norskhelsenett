@@ -26,7 +26,7 @@ Non-negotiable; violating one is a bug even if the code works. Details in [docs/
 - **Config-by-data:** forms, columns, group-by paths, tag sets and kind tables are data tiddlers, not code.
 - **Tags are the schema.** Build on TiddlyWiki filter expressions over the existing tags/fields; do not introduce a parallel data model.
 - **Don't assume tags are clean.** Casing and spelling drift is pervasive and is itself the problem the brief wants solved. Validate against the JSON before asserting structure.
-- **The wiki content is internal NHN management data.** Keep it in-repo; never push it to external services.
+- **The repo is public: client correspondence stays out of it.** The wiki snapshot is public data (NHN have confirmed it holds nothing private) and may be quoted freely. Emails, meeting notes and commentary on the client relationship must never be committed, whether in files, commit messages or PR descriptions. Record the decision, not the exchange that produced it.
 
 ## Working notes
 

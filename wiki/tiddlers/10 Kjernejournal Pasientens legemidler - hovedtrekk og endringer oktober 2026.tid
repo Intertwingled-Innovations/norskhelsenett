@@ -1,0 +1,31 @@
+TjenesteID: 30000272
+created: 20261104121925334
+modified: 20261111125803036
+period: 2026-10
+revision: 5
+tags: Styring [[Styring Ekstern tjeneste]] [[Divisjon Helsepersonell]] 2026 Oktober [[Kjernejournal Pasientens legemidler]] [[Forretningsmessig endring:1]]
+title: 10 Kjernejournal Pasientens legemidler - hovedtrekk og endringer oktober 2026
+type: text/vnd.tiddlywiki
+
+! Hovedtrekk og endringer
+Ny backend er i produksjon for konsumenter av det eksisterende eksterne API'et, blant annet Helseplattformen og SFM. 
+Eksisterende interne API'er går fortsatt mot gammel backend. Dette gjelder Kjernejournal portal og Helsenorge.
+
+I ny backend er forsinkelse mellom reseptformidleren og legemiddelinformasjon i KJ eliminert og ytelsen er bedre enn tidligere.
+
+Neste steg er å legge til rette for at alle konsumenter API'er går mot ny backend; KJ portal og Helsenorge. Når det er etablert kan dagens filoverføring avvikles og etter hvert kan store datamengder i Oracle db saneres (KJ arkiv databasen).
+
+Konsekvens av forretningsmessig endring: Ingen vesentlig konsekvens (1)
+
+
+! Prognose på penger og ressurser
+
+* Finansieringskilde: Finansiering Forskriftsfestet pasientjournal med ramme 12,1 mnok i 2026.
+* Budsjett for året: 11,7 mnok
+* Prognose for året: Pr. oktober 8,7 mnok.
+* Run rate: for året 12 mnd pr. oktober 8,9 mnok
+* En ressurs er omprioritert til å jobbe med forvaltningsoppgaver i reseptformidleren. Hovedfokus i år er å få alle konsumenter til å benytte ny backend. Nye API'er vil ikke startes på før i 2027. Dette er en endring av opprinnelig plan.
+
+Link til økonomirapport i powerbi
+
+<a href="https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=ae44a2a025cc627675e0">Oversikt Kjernejournal Pasientens legemidler (Power BI)</a>

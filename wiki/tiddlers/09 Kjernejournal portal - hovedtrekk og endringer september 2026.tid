@@ -1,0 +1,42 @@
+TjenesteID: 40033
+created: 20261009115722581
+modified: 20261109095226807
+period: 2026-09
+revision: 2
+tags: Styring [[Styring Ekstern tjeneste]] [[Divisjon Helsepersonell]] 2026 September [[Kjernejournal portal]] [[Forretningsmessig endring:1]]
+title: 09 Kjernejournal portal - hovedtrekk og endringer september 2026
+type: text/vnd.tiddlywiki
+
+! Hovedtrekk og endringer
+*Fokus har vært arbeid med å gjøre PVK til master
+*Et par utviklere bidrar med overføring av legemidler ifm PLM (Pasientens Legemiddel)
+*En driftsressurs bidrar i arbeidet med en POC for alternativ arbeidsflate
+*Vi jobber jevnt og trutt med å modernisere løsningen, og løsrive oss fra "Classic"
+*Det lages egne API som dekker fliken "Om pasienten". Fliken er vertikalisert, og vi vil snart ta i bruk de nye API'ene i ny vertikal.
+*Det vurderes om det også skal lages et API for "Besøkshistorikk". Når dette er gjennomført, vil alle informasjonselementer i kjernejournal være tilgjengelig via egne API'er.
+''Forretningsmessig endring (1=ingen, 2=liten, 3=større) 1''
+
+Konsekvens av forretningsmessig endring:
+
+
+! Prognose på penger og ressurser
+
+* Hvordan finansieres tjenesten?
+**  Pasientjournalloven 71,5 MNOK
+* Hva er rammen for året? 71,5 MNOK
+** Portal forvaltning: 34 MNOK
+** Drift: 37,5 MNOK
+* Hvordan ligger vi an hittil i år opp i mot prognoser og planlagte oppgaver?
+** Portal har mange mål for 2026, og har så langt fremdrift ift planlagte oppgaver
+* Hvordan ligger vi an i prognose for året opp i mot finansieringsrammer for året?
+** Årsprognose: 63 MNOK, Runrate 61,6 MNOK
+***Portal forvaltning: Årsprognose 31,8 MNOK, Runrate 31,4 MNOK
+***Drift Årsprognose: 31,2 MNOK, Runrate 30,2 MNOK.
+* Hvordan er runrate for året opp i mot prognose og finansieringsramme for året? Hva er årsak til avvik?
+**Det har vært noe lavere timeforbruk enn antatt pga ferie-avvikling og sykdom. Det er også påløpt lavere plattform-kostnader og felleskostnader.
+* Status ressursbehov/kapasitet?
+** Portal forvaltning: En utvikler er i permisjon til juni 2027
+** Drift: En driftsressurs bidrar i et initiativ hos FTS (POC for alternativ arbeidsflate).
+Link til økonomirapport i Power BI
+
+<a href="https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=Bookmarke23fe3d1eccd55765405">Oversikt Kjernejournal portal (Power BI)</a>

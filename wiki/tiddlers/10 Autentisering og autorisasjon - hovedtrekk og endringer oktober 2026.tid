@@ -1,0 +1,37 @@
+TjenesteID: 30000087
+created: 20261104091717423
+modified: 20261111120847702
+period: 2026-10
+revision: 6
+tags: Styring [[Styring Ekstern tjeneste]] [[Divisjon Helsepersonell]] 2026 Oktober [[Autentisering og autorisasjon]] [[Forretningsmessig endring:1]]
+title: 10 Autentisering og autorisasjon - hovedtrekk og endringer oktober 2026
+type: text/vnd.tiddlywiki
+
+! Hovedtrekk og endringer
+Hovedfokus er fortsatt på georedundans med fire regioner samt robustifisering av tjenesten. 
+
+Vellykket test med en instans av HelseID i Vitistack i region Vest er gjennomført, men det gjenstår fortsatt en del jobb for at dette skal fungere stabilt. Teamet tar sikte på å ha en passiv instans i Vest klar i produksjon før nyttår, og jobber videre mot aktiv/aktiv/aktiv. 
+
+
+Ellers er totalsituasjonen som følger: 
+- Robustifiseringstiltak er krevende for leverandørmarkedet, men gir samtidig god effekt. Alle krav som settes i effekt i produksjon fra 11. januar er nå ute i test, og dette har i hovedsak gått fint, der kun noen få aktører har hatt behov for unntak.  
+- En del nye leverandører med lav teknisk kompetansekommer til i forbindelse tilgjengeligheten av AI utviklingsverktøy. Håndtering av disse er krevende, og samhandling med team Leverandør har noe bedring men er foreløpig ikke løst.
+
+
+
+! Prognose på penger og ressurser
+
+* Finansieringskilde:  Forskriftsfestet pasientjournal HelseID Autentisering & autorisasjon.
+* Ramme for året (disponible midler): 34 MNOK
+* Budsjett for året: 33.6 MNOK 
+* Årsprognose: pr. oktober 36,5 mnok
+* Run rate for året: pr. oktober 12 mnd er i samsvar med prognose på 36,5 mnok.
+* Redegjør for status opp mot prognoser og økonomiske rammer for de oppgavene vi skal levere.
+* Status ressursbehov/kapasitet: Ressursbehov er nå dekket og i tråd med oppgavene.
+* Andre opplysninger som bør nevnes: Nei.
+
+
+
+Link til økonomirapport i powerbi
+
+<a href="https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=Bookmark19f8e267b312397c330d">Oversikt Autentisering og autorisasjon</a>

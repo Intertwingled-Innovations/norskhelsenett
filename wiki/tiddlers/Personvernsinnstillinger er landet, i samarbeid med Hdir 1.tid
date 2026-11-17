@@ -1,0 +1,14 @@
+created: 20261011183320796
+modified: 20261110105034182
+revision: 1
+tags: [[Kjernejournal Pasientens prøvesvar]] [[Tiltaket pasientens prøvesvar 2024]] Leveranse 2026 September [[Målsetting for pasientens prøvesvar: Ferdigstille nødvendig funksjonalitet for visning og personvern (inkl. tilgangsstyring)]] [[Resultat for pasientens prøvesvar: Innbygger skal kunne sperre for deling med alt helsepersonell, pr prøvesvar, på Helsenorge]]
+title: Personvernsinnstillinger er landet, i samarbeid med Hdir 1
+type: text/vnd.tiddlywiki
+
+! Mål: Ferdigstille nødvendig funksjonalitet for visning og personvern (inkl. tilgangsstyring)
+! Resultat: Avklare hvilke personvernsinnstillinger som skal benyttes.
+
+! Levert
+* Innbygger kan sette hard sperre for alt helsepersonell for alle prøvesvar
+* Innbygger kan sette hard sperre for utvalgt helsepersonell, for alle helsedata i Kjernejournal
+* 

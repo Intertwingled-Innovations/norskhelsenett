@@ -1,5 +1,5 @@
 created: 20260324110945009
-modified: 20260915120000000
+modified: 20261027141342931
 revision: 0
 tags: 2026 Januar [[Styring Ekstern tjeneste]] [[Divisjon Helsepersonell]] [[Forretningsmessig endring:1]] mal
 title: 01 MAL Tjenestenavn - hovedtrekk og endringer januar 2026
@@ -8,9 +8,10 @@ type: text/vnd.tiddlywiki
 ! Hovedtrekk og endringer
 Beskriv hovedtrekk og endringer på tjenesten
 
-''Forretningsmessig endring (1=ingen, 2=liten, 3=større)''
+//Angi nivået på den forretningsmessige endringen: 1 = ingen, 2 = liten, 3 = større, og kontroller at tiddleren er tagget med riktig nivå//
 
-Konsekvens av forretningsmessig endring:
+Konsekvens av forretningsmessig endring: Beskriv kort hvilke konsekvenser endringen har eller forventes å få.
+
 
 ! Prognose på penger og ressurser
 
@@ -18,10 +19,12 @@ Konsekvens av forretningsmessig endring:
 * Ramme for året (disponible midler):
 * Budsjett for året:
 * Årsprognose:
-* Runrate for året: (forklar eventuelle avvik fra årsprognose)
+* Run rate for året: (forklar eventuelle avvik fra årsprognose)
 * Redegjør for status opp mot prognoser og økonomiske rammer for de oppgavene vi skal levere.
-
 * Status ressursbehov/kapasitet:
 * Andre opplysninger som bør nevnes:
 
-Link til økonomirapport i powerbi:
+
+
+Link til økonomirapport i powerbi 
+

@@ -1,8 +1,10 @@
-TjenesteID: 40052
+TjenesteID: 30000154
 created: 20240128165703052
-modified: 20260831064040593
-revision: 0
-tags: [[Divisjon Helsepersonell]] [[Intern tjeneste]] [[Domene Økosystem]] Team 2026
+modified: 20261112095534060
+powerbi: https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ad6307c59006ac4e200e?experience=power-bi&bookmarkGuid=Bookmark4b544fd2055097c0ad98
+powerbi-tekst: Oversikt Kundesenteret (Power BI)
+revision: 1
+tags: [[Divisjon Helsepersonell]] [[Intern tjeneste]] Team 2026
 title: Kundesenteret
 tjenesteeier: Ingvild Nyheim
 type: text/vnd.tiddlywiki
@@ -46,3 +48,6 @@ KD skal bidra til å belyse problemer med tjenestene våre tilbake til tjenestee
 
 !! Leveranser 2026
 <<list-links filter:"[tag[Leveranse]tag[2026]tag<currentTiddler>]">>
+
+!! Resultat 2026
+<<list-links filter:"[tag[Resultat]tag[2026]tag<currentTiddler>]">>

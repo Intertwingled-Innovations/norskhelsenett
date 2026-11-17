@@ -1,0 +1,18 @@
+TjenesteID: 40044
+created: 20261105082251664
+modified: 20261105082557414
+period: 2026-10
+revision: 3
+tags: Leveranse 2026 Oktober [[SFM drift og forvaltning]] [[Forvalte SFM i 2026 for alle segmenter]] [[Divisjon Helsepersonell]]
+title: Bruker kan filtrere bort tidligere oppføringer i NIB/FIB
+type: text/vnd.tiddlywiki
+
+Mål: Implementere forbedringer i arkitektur, implementasjon og deployment - kode, prosesser og ansvar.
+
+Levert:
+
+Bruker kan filtrere bort tidligere oppføringer i NIB/FIB
+
+Effekt:
+
+Effekten av dette er bedre oversikt over pasientens aktive NIB/FIB resepter, som kan gi lavere sannsynlighet for feil, samt økt effektivitet for helsepersonell

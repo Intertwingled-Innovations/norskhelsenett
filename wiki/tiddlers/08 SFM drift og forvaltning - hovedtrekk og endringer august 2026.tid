@@ -1,8 +1,8 @@
 TjenesteID: 40044
 created: 20260907183650202
-modified: 20260910061527330
-revision: 0
-tags: [[Divisjon Helsepersonell]] [[Styring Ekstern tjeneste]] 2026 [[Sentral forskrivningsmodul i 2026]] [[Forretningsmessig endring:1]] August
+modified: 20261104130430639
+revision: 2
+tags: [[Divisjon Helsepersonell]] [[Styring Ekstern tjeneste]] 2026 [[Forretningsmessig endring:1]] August [[SFM drift og forvaltning]]
 title: 08 SFM drift og forvaltning - hovedtrekk og endringer august 2026
 type: text/vnd.tiddlywiki
 
@@ -19,7 +19,7 @@ Konsekvens av forretningsmessig endring: Ingen
 
 ! Leveranser
 
-<<list-links filter:"[tag[Leveranse]tag[August]tag[2026]tag[Sentral forskrivningsmodul i 2026]]">>
+<<list-links filter:"[tag[Leveranse]tag[August]tag[2026]tag[SFM drift og forvaltning]]">>
 
 ! Prognose på penger og ressurser (runrate 12mnd)
 

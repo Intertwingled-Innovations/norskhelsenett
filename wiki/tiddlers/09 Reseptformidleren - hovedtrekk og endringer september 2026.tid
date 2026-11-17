@@ -1,0 +1,49 @@
+TjenesteID: 40034
+created: 20261004133530121
+modified: 20261007072204053
+revision: 0
+tags: Reseptformidleren [[Styring Ekstern tjeneste]] 2026 [[Forretningsmessig endring:1]] [[Divisjon Helsepersonell]] Styring September
+title: 09 Reseptformidleren - hovedtrekk og endringer september 2026
+type: text/vnd.tiddlywiki
+
+!Hovedtrekk og endringer
+
+Datatilsynet har fattet vedtak om at Helsedirektoratet har brutt kravet om konfidensialitet for de berørte ifm feilen vi gjorde og som medførte at vi har delt opplysninger som ikke skulle vært delt i perioden 30.04.25 - 15.11.25.
+
+En innbygger berørt av feilen har søkt erstatning, juridisk og PVO jobber sammen med Hdir om dette. Foreløpig innstilling er at det ikke er grunnlag for erstatning.
+
+Hdir har fått tilbud om en les bruker til vår beredskapdatabase slik at de kan hente data til sitt datavarehus. Nødvendig endring i databehandler avtalen er utarbeidet og oversendt. Det er en forutsetning at Hdir tar alt ansvar for håndtering av opplysningene de henter fra reseptformidleren sin database før tilgangen etableres. De har foreløpig ikke signert avtalen.
+
+!Modernisering
+*Reseptformidleren har tatt i bruk Etterkontroll tjenesten. Det er nødvendig å bygge historikk før dette kan brukes av Helsenorge.
+*Vi har fått et oppdrag fra HOD om å etablere en løsning der vi deler anonyme data. Vi er nå klare til test sammen med Statistikk og måling teamet.
+*Vi er godt igang med PoC 2 av rf på SHP løsningsmønster. Der er fokus på tilby lesetjenester basert på nytt løsningsmønster. Arbeidet med del 2 er godt igang og bemanningen er økt på dette området.
+*Vi er enige om samarbeid innenfor flere områder, fremtidens utleveringsprosess kommer først. Planlegging pågår.
+*EHDS - videre detaljering av forretningsregler for oversetting av en resept i samarbeid med Hdir, dette er arbeidsstrøm som følges opp av team EHDS. Regler for oversetting til/fra MyHealth er i stor grad klar og arbeid med detaljering av løsning og implementasjon av ePrescription og eDispensation har startet.
+
+
+!Sikkerhet
+
+*Vi har lagt til rette med applikasjonsservere, filservere og deployerbare kode slik at tid fro failover til Oslo er omkring ett døgn (ned fra ca 1 uke)
+*RF har tatt i bruk OpenBao.
+
+
+
+''Forretningsmessig endring (1=ingen, 2=liten, 3=større) 1''
+
+Konsekvens av forretningsmessig endring:
+
+
+!Prognose på penger og ressurser - ikke oppdatert for september ennå
+
+*Finansiering: Forskriftsfestet pasientjournal E-resept, ramme 2026 94,2 MNOK.
+*Budsjett 2026 er på 85,6 MNOK
+*Årsprognose pr. september 2026 er 76,1 MNOK, godt under budsjett og tildelt ramme.
+
+*Vi har onboardet 4 konsulenter i juni samt at vi etablerer eget testmiljø for utlevering i apotek (Eik og Orion). Dette gir et høyere pådrag i andre halvår enn i første.
+*Det vil etableres flere testmiljøer ifm arbeidet med å skrive om til shp løsningsmønster, dette vil øke driftskosten i andre halvår.
+
+
+<a href="https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=Bookmarkab9171eafbc4217a5bac">Oversikt Reseptformidleren</a>
+
+

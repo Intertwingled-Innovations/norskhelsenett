@@ -1,5 +1,5 @@
 created: 20250505094036833
-modified: 20250505121143859
+modified: 20261029075837250
 revision: 0
 tags: [[Divisjon Helsepersonell]] Styring [[Oppsummering styring]] 2025 Mars
 title: 03 Styringsrapport DHP mars 2025
@@ -83,18 +83,34 @@ Vedlagt en oversikt over tiltakene:
 * Kostnadsfordelingen fra interne tjenester i egen divisjon til tjenester under forvaltning av helsenettet er lavere enn budsjett. Årsak til dette er at det i budsjett er gjort en for stor belastning av felles tjenester. Prognosen inneholder riktig fordeling og kostnadsnivå.
 
 
+! Oppfølging Eksterne tjenester
 
-! Oppfølging pr. Tiltak
+!!!Satsing for fart finansiert av NHN
 
-<<list-links filter:"[tag[Styring Tiltak]tag[Mars]tag[2025]]">>
+<<list-links filter:"[tag[Styring Satsing for fart]tag[Mars]tag[2025]]">>
+
+
+
+!!! Oppgaver finansiert av HOD
+
+<<list-links filter:"[tag[Styring Oppgaver fra HOD]tag[Mars]tag[2025]]">>
+
+
+!!! Eksterne tjenester finansiert over forskrift og tjenestepris
+<<list-links filter:"[tag[Styring Ekstern tjeneste]tag[Mars]tag[2025]]">>
+
+
+
+
+!!! Relaterte tjenester finansiert over forskrift
+
+<<list-links filter:"[tag[Styring Relatert tjeneste]tag[Mars]tag[2025]]">>
+
 
 ! Oppfølging pr. Intern tjeneste
 
 <<list-links filter:"[tag[Styring Intern tjeneste]tag[Mars]tag[2025]]">>
 
-! Oppfølging pr. Ekstern tjeneste
-
-<<list-links filter:"[tag[Styring Ekstern tjeneste]tag[Mars]tag[2025]]">>
 
 
 

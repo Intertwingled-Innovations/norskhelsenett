@@ -1,0 +1,69 @@
+created: 20240128165122949
+modified: 20261014090821156
+powerbi: https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=Bookmark2bd56f9db35a6e55a14f
+revision: 0
+tags: [[Divisjon Helsepersonell]] [[Team SFM]] [[Domene Brukerflater]] [[Ekstern tjeneste]] 2025 [[Oppgaver fra HOD]]
+title: Sentral forskrivningsmodul 2025
+tjenesteeier: Hans Christian Alnæs
+type: text/vnd.tiddlywiki
+
+! Beskrivelse av tjenesten
+
+Sentral Forskrivningsmodul (SFM) er en løsning for forskrivning av e-resepter som tilbys leverandører av elektroniske journalsystemer som ønsker å knytte sitt system til E-resept. SFM benyttes av fastleger, sykehusleger, i kommunal pleie og omsorg, samt hos tannleger og legespesialister. Tjenesten tilbys gjennom et basis API eller ved bruk av en fullversjon med en brukerflate. Tjenesten er under utprøving og innføring.
+
+! Målsettinger
+!! 2026
+
+<<list-links filter:"[tag[Målsetting]tag[2026]tag<currentTiddler>]">>
+
+!! 2025
+
+<<list-links filter:"[tag[Målsetting]tag[2025]tag<currentTiddler>]">>
+
+!! 2024
+
+<<list-links filter:"[tag[Målsetting]tag[2024]tag<currentTiddler>]">>
+
+! Resultat
+!! 2026
+
+<<list-links filter:"[tag[Resultat]tag[2026]tag<currentTiddler>]">>
+
+!! 2025
+
+<<list-links filter:"[tag[Resultat]tag[2025]tag<currentTiddler>]">>
+
+!! 2024
+
+<<list-links filter:"[tag[Resultat]tag[2024]tag<currentTiddler>]">>
+
+! Leveranser
+!! 2026
+
+<<list-links filter:"[tag[Leveranse]tag[2026]tag<currentTiddler>]">>
+
+!! 2025
+
+<<list-links filter:"[tag[Leveranse]tag[2025]tag<currentTiddler>]">>
+
+!! 2024
+
+<<list-links filter:"[tag[Leveranse]tag[2024]tag<currentTiddler>]">>
+
+! Styring
+!! 2026
+!!!Ekstern tjeneste
+<<list-links filter:"[tag[Styring Ekstern tjeneste]tag[2026]tag<currentTiddler>]">>
+
+!!!Tiltak
+<<list-links filter:"[tag[Styring Tiltak]tag[2026]tag<currentTiddler>]">>
+
+!! 2025
+!!!Ekstern tjeneste
+<<list-links filter:"[tag[Styring Ekstern tjeneste]tag[2025]tag<currentTiddler>]">>
+
+!!!Tiltak
+<<list-links filter:"[tag[Styring Tiltak]tag[2025]tag<currentTiddler>]">>
+
+!! 2024
+<<list-links filter:"[tag[Styring Ekstern tjeneste]tag[2024]tag<currentTiddler>]">>

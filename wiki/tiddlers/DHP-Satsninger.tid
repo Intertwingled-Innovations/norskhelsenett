@@ -1,8 +1,10 @@
-TjenesteID: 40060
+TjenesteID: 30000170
 created: 20260326092344225
-modified: 20260831064411507
-revision: 0
-tags: [[Divisjon Helsepersonell]] 2026 [[Intern tjeneste]]
+modified: 20261112094549567
+powerbi: https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ad6307c59006ac4e200e?experience=power-bi&bookmarkGuid=568d6235e76373270d3d
+powerbi-tekst: Oversikt intern tjeneste for satsninger(Power BI)
+revision: 1
+tags: [[Divisjon Helsepersonell]] [[Intern tjeneste]] 2026
 title: DHP-Satsninger
 tjenesteeier: Marianne Sætehaug
 type: text/vnd.tiddlywiki

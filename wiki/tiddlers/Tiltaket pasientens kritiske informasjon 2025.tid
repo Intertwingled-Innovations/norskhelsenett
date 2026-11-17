@@ -1,8 +1,11 @@
 created: 20250228164720392
-modified: 20260917125837723
+modified: 20261014100954583
+powerbi: https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection343a8851705d1cfe8125?experience=power-bi&bookmarkGuid=Bookmark3c226c177680695291e1
+powerbi-tekst: Oversikt Pasientens kritiske informasjon (Power BI)
 revision: 0
-tags: [[Norsk Helsenett SF]] [[Oppgaver fra HOD]] [[Tiltaket pasientens kritiske informasjon]] 2025 DigitalSamhandling
+tags: [[Oppgaver fra HOD]] 2025 DigitalSamhandling [[Ekstern tjeneste]] [[Divisjon Helsepersonell]]
 title: Tiltaket pasientens kritiske informasjon 2025
+tjenesteeier: Øyvind Kvennås
 type: text/vnd.tiddlywiki
 
 Deling av kritisk informasjon (alvorlige diagnoser og tilstander) om pasienten er opplysninger som det i en behandlingssituasjon er særskilt viktig at helsepersonell kjenner til og som vil være med å øke pasientsikkerheten. Kritisk informasjon blir oftest registrert i aktørens egne fagsystemer. Kritisk informasjon som i tillegg registreres i kjernejournal blir tilgjengelig for deling mellom aktører nasjonalt, for dem som har innført kjernejournal. Innbyggere får innsyn via helsenorge.

@@ -1,0 +1,10 @@
+created: 20261004140556397
+modified: 20261004142724544
+revision: 0
+tags: Reseptformidleren [[Forenkling og opprydding i dagens løsning (RF)]] 2026 Leveranse September
+title: OpenBao
+type: text/vnd.tiddlywiki
+
+Reseptformidleren har tatt i bruk OpenBao (og faset ut Hashicorp vault)
+
+Verdien av dette er at vi sparer penger på tvers i NHN med like god sikkerhet som før.

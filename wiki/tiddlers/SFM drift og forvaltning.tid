@@ -1,0 +1,36 @@
+TjenesteID: 30000143
+created: 20261008061024489
+modified: 20261112074442968
+powerbi: https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=Bookmark653d46c1659b4733c1ea
+revision: 2
+tags: [[Divisjon Helsepersonell]] [[Domene Brukerflater]] 2026 [[Ekstern tjeneste]]
+title: SFM drift og forvaltning
+tjenesteeier: Hans Christian Alnæs
+type: text/vnd.tiddlywiki
+
+
+
+For beskrivelse av tjenesten og tilhørende målsettinger vises det til tiddlyen «Sentral forskrivningsmodul i 2026», der drift, forvaltning av SFM og utvikling av SFM PLL er samlet beskrevet.
+
+Link til samlet beskrivelse:
+
+
+
+[[Sentral forskrivningsmodul i 2026]]
+
+! Målsettinger
+
+<<list-links filter:"[tag[Målsetting]tag[2026]tag<currentTiddler>]">>
+
+! Resultat
+
+<<list-links filter:"[tag[Resultat]tag[2026]tag<currentTiddler>]">>
+
+! Leveranser
+
+<<list-links filter:"[tag[Leveranse]tag[2026]tag<currentTiddler>]">>
+
+! Styring
+
+!!!Ekstern tjeneste
+<<list-links filter:"[tag[Styring Ekstern tjeneste]tag[2026]tag<currentTiddler>]">>

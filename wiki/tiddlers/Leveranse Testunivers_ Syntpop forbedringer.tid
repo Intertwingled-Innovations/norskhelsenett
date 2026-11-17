@@ -1,0 +1,22 @@
+TjenesteID: 40025
+created: 20261106125000097
+modified: 20261106125325671
+period: 2026-10
+revision: 5
+tags: Leveranse 2026 Oktober Testunivers [[Divisjon Helsepersonell]]
+title: Leveranse Testunivers: Syntpop forbedringer
+type: text/vnd.tiddlywiki
+
+''SyntPop''
+
+Digital aktiv-status og direktelenker til Helsenorge test:
+
+*SyntPop viser nå om en testperson er digitalt aktiv på Helsenorge. Det er også lagt til direktelenker til relevante Helsenorge-testmiljøer, slik at brukerne enklere kan navigere mellom SyntPop og Helsenorge i forbindelse med testing.
+
+Støtte for ny HPR-spesialitet:
+
+*SyntPop er oppdatert med støtte for den nye HPR-spesialiteten 602 – Barne- og ungdomsmedisin. Spesialiteten ble satt i produksjon i HPR 1. oktober 2026, mens SyntPop lå noe bakpå med tilsvarende oppdatering. Dette synliggjør et behov for å videreutvikle løsningen slik at nye og endrede koder fra HPR-kodeverket kan oppdateres og håndteres dynamisk i SyntPop, fremfor at hver kodeverksendring krever en egen tilpasning og produksjonssetting.
+
+''SyntPop API''
+
+Overgang til SyntPop API versjon 1.0. Eldre versjoner av SyntPop API (0.1 og 0.2), som benytter API-nøkkel for autentisering, er avviklet. Brukerne benytter når SyntPop API versjon 1.0 med støtte for HelseID med DPop.

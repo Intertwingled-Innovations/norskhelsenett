@@ -1,7 +1,9 @@
-TjenesteID: 40070
+TjenesteID: 30000215
 created: 20260326105529662
-modified: 20260831063021522
-revision: 0
+modified: 20261112101625976
+powerbi: https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ad6307c59006ac4e200e?experience=power-bi&bookmarkGuid=7fd4c18f4215563a0620
+powerbi-tekst: Oversikt Varsle (Power BI)
+revision: 1
 tags: [[Divisjon Helsepersonell]] 2026 [[Intern tjeneste]]
 title: Varsle
 tjenesteeier: Øyvind Kvennås

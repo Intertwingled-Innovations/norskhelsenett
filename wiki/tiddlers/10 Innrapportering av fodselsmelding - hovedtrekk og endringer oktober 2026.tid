@@ -1,0 +1,33 @@
+TjenesteID: 30000136
+created: 20261109094226678
+modified: 20261111125030601
+period: 2026-10
+revision: 4
+tags: Styring [[Styring Ekstern tjeneste]] [[Divisjon Helsepersonell]] 2026 Oktober [[Innrapportering av fødselsmelding]] [[Forretningsmessig endring:1]]
+title: 10 Innrapportering av fødselsmelding - hovedtrekk og endringer oktober 2026
+type: text/vnd.tiddlywiki
+
+! Hovedtrekk og endringer
+I portalen jobbes det med små forbedringer i koden, også med fokus på sikkerhet. Det er ingen større endringer så langt i år.
+Vi har også begynt å se på en større forbedring/ombyggng av hele tjenesten.
+
+''Forretningsmessig endring (1=ingen, 2=liten, 3=større) 1''
+
+Konsekvens av forretningsmessig endring:
+
+
+! Prognose på penger og ressurser
+
+* Hvordan finansieres tjenesten?
+**Avtalefestet tjenestepris. Kundeavtalen med de regionale helseforetakene. 
+* Hva er rammen for året?
+**Ramme 2026 4,2 MNOK avtalefestet tjenestepris.
+* Kostnadsbudsjett: 2,9 mnok.
+** Årsprognose: Kostnader pr. oktober 3,8 mnok. Kostnadspådrag er høyere enn budsjett, men gir fortsatt en margin på 9%.
+* Runrate kostnader 12 mnd pr. oktober 4,0 mnok. 
+* Status ressursbehov/kapasitet?
+**. Det er leid inn en ressurs til domene brukerflate for frontend-arbeidet i elektronisk fødselsmelding. Backend er i person-tjenesten med Hanne Mari som tjenesteeier.
+
+Link til økonomirapport i Power BI
+
+<a href="https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=Bookmark8313964b2a3d32bbd89c">Oversikt Innrapportering av fødselsmelding (Power BI)</a>

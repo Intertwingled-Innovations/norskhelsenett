@@ -1,0 +1,18 @@
+TjenesteID: 40044
+created: 20261105082238486
+modified: 20261105082608164
+period: 2026-10
+revision: 3
+tags: Leveranse 2026 Oktober [[SFM drift og forvaltning]] [[Forvalte SFM i 2026 for alle segmenter]] [[Divisjon Helsepersonell]]
+title: Forbedring av forhåndsvisning
+type: text/vnd.tiddlywiki
+
+Mål: Implementere forbedringer i arkitektur, implementasjon og deployment - kode, prosesser og ansvar.
+
+Levert:
+
+Forbedring av forhåndsvisning
+
+Effekt: 
+
+Effekten av dette er bedre oversikt over rekvirentens egne endringer før sending til Reseptformidleren, som igjen kan spare tid for helsepersonell

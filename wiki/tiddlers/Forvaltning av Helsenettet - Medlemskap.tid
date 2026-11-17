@@ -1,0 +1,52 @@
+TjenesteID: 30000276
+created: 20240128165451578
+modified: 20261111121225011
+powerbi: https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=abda275289d813851d70
+powerbi-tekst: Oversikt Forvaltning av helsenettet- Medlemsforvaltning (Power BI)
+revision: 1
+tags: [[Divisjon Helsepersonell]] [[Team Medlemsforvaltning]] 2026 [[Ekstern tjeneste]]
+title: Forvaltning av Helsenettet - Medlemskap
+tjenesteeier: Janne Kvernland
+type: text/vnd.tiddlywiki
+
+! Beskrivelse av tjenesten
+
+​Medlemskapet i Helsenettet er en forutsetning for at helsevirksomheter sikkert og lovlig skal kunne dele helseopplysninger med hverandre. Helsevirksomheter er pålagt å være medlem i Helsenettet. 
+
+Team medlemsforvaltning sikrer at alle involverte i helsenettet overholder sine forpliktelser, og har ansvar å forankre en struktur for medlemshåndtering med tydelig ansvarsplassering på tvers av NHN​. Dette omfatter oppfølging og forvaltning av alle aspekter av medlemskap (juridisk, organisatorisk, økonomisk, sikkerhet). 
+https://confluence.nhn.no/display/SAM/Medlemsforvaltning
+
+
+Overordnet mål for forvaltning av medlemskap i Helsenettet:
+
+# Sikre at kun de som har rett til å være medlem er medlem 
+# Påse at medlemsvilkår følges, og sanksjonere virksomheter som ikke overholder sine forpliktelser
+# Sikre at NHN etterlever sine forpliktelser som f.eks. innsyn og etterkontroll knyttet til medlemskapet
+
+
+Dette forutsetter nødvendig kunnskap og oversikt over medlemskap i Helsenettet og nødvendig funksjonalitet fra https://helsenettet.no og medlemstjenesten. 
+
+
+! Målsettinger
+!! 2026
+<<list-links filter:"[tag[Målsetting]tag[2026]tag<currentTiddler>]">>
+
+
+!Resultat
+!!2026
+<<list-links filter:"[tag[Resultat]tag[2026]tag<currentTiddler>]">>
+
+
+!Leveranser
+!!2026
+<<list-links filter:"[tag[Leveranse]tag[2026]tag<currentTiddler>]">>
+
+
+
+! Styring
+!! 2026
+<<list-links filter:"[tag[Styring Ekstern tjeneste]tag[2026]tag<currentTiddler>]">>
+
+
+!! 2025
+<<list-links filter:"[tag[Styring Ekstern tjeneste]tag[2025]tag<currentTiddler>]">>

@@ -1,0 +1,10 @@
+created: 20261016115439172
+modified: 20261016122650434
+revision: 0
+tags: Oktober Leveranse 2026 [[Kvalitet i løsningen. Sikre god driftbarhet og tilgjengelighet]] Selvbetjening
+title: 10/26 - Opprydding. Automatisk stenging av inaktive systemer
+type: text/vnd.tiddlywiki
+
+Selvbetjeningsteamet har ved hjelp av kjøretidsdata i produksjon kartlagt hvilke systemer som er sikret med HelseID og er satt opp og aktive, men som ikke er tatt i bruk, eller ikke har vært i bruk de siste 60 dagene. Bakgrunnen er at ubrukte systemer i prod i seg selv utgjør en sikkerhetsrisiko. 
+
+Nå blir disse systemene deaktivert automatisk. Til sammen 1638  sperringer er gjennomført. Dette har stor verdi for sikkerheten i løsningen. Dersom enkelte av disse systemene likevel skal være aktive er det enkelt å reaktivere dem på forespørsel fra medlemmene i helsenettet. Reaktiveringen vil gjelde i 60 nye dager. Deretter vil det igjen bli sperret automatisk dersom det ikke er tatt i bruk.

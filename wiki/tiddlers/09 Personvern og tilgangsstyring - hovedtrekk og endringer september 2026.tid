@@ -1,0 +1,30 @@
+TjenesteID: 40061
+created: 20261013133931997
+modified: 20261013135541460
+period: 2026-09
+revision: 0
+tags: Styring [[Styring Relatert tjeneste]] [[Divisjon Helsepersonell]] 2026 September [[Personvern og tilgangsstyring]] [[Forretningsmessig endring:1]]
+title: 09 Personvern og tilgangsstyring - hovedtrekk og endringer september 2026
+type: text/vnd.tiddlywiki
+
+! Hovedtrekk og endringer
+Nytt API for PTS-Registry er publisert i test, tilgjengelig slik at eksterne leverandører kan begynne integrasjonen. Dette er kritisk for fremdriften i pasientens prøvesvar. 
+
+''Forretningsmessig endring 1''
+
+Konsekvens av forretningsmessig endring:
+Ett skritt nærmere fullskala drift for pasientens prøvesvar (PPS). 
+
+
+! Prognose på penger og ressurser
+
+* Er en relatert tjeneste som finansieres med forskriftsfestede midler hentet fra alle nasjonale e-helseløsninger innad i divisjon Helsepersonell.
+* Budsjett 12,2 mnok, ramme helår 12,7 mnok
+* Hvordan ligger vi an i prognose for året opp i mot finansieringsrammer for året? Prognosen ligger på 14.3 MNOK, et lite overforbruk sammenlignet med ramme. Dette  er relatert til overgangen til Devops samt fordyrende konsulentbruk relatert til ansettelsesstopp.
+* Hvordan er runrate for året opp i mot prognose og finansieringsramme for året? Hva er årsak til avvik? Runrate ligger på 13.6 MNOK, og nærmer seg prognose. Avviket skyldes økning i antall konsuleter fra sommeren av, og prognosen gir her det riktigebildet. 
+* Status ressursbehov/kapasitet? Kapasitet er nå i tråd med ressursbehovet. 
+
+
+Link til økonomirapport i powerbi
+
+<a href="https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=4e06f3b954e84879b54f">Oversikt Personvern og tilgangsstyring</a>

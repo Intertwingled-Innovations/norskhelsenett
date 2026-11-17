@@ -1,0 +1,31 @@
+TjenesteID: 40055
+created: 20261007114018982
+modified: 20261008061131152
+revision: 0
+tags: [[Divisjon Helsepersonell]] 2026 Utviklerportalen [[Styring Intern tjeneste]] [[Forretningsmessig endring:1]] September
+title: 09 Utviklerportalen - hovedtrekk og endringer september 2026
+type: text/vnd.tiddlywiki
+
+<<list-links filter:"[tag[]tag[Tiltak]]">>
+
+! Hovedtrekk og endringer
+
+* Gjennomførte kick-off for team utviklerportal, med mål om å definere teamets formål, roller og samarbeidsform, samt bli bedre kjent med hverandre.
+* Arbeidet med et case knyttet til Pasientens journaldokumenter, Deling av journaldokumenter og Støttetjenester for journaldokumenter. Målet var å bistå tjenestene med å forbedre dokumentasjon, samtidig som team utviklerportal arbeidet med å utvikle egen tjenestekatalog. Noe av det vi jobbet med var utkast til informasjonsarkitektur. Dette arbeidet fortsetter.
+* Gjennomførte analysearbeid knyttet til leverandørenes bruk av KI i utviklingsarbeidet.
+* Fortsatte arbeidet med å skille løsningen og tilhørende støttesystemer fra team plattform.
+* Jobbet med migrering av utviklerportalen fra Tanzu til Viti.
+* Innhentet behov og innspill fra interne interessenter gjennom sesjonen «Prat om utviklerportalen» på Åpen fredag, samt intern spørreundersøkelse
+* Påbegynte arbeidet med å utforske grafisk design og visuell retning for utviklerportalen.
+* Jobbet med kompetanseheving og kunnskapsdeling i teamet på relevante fag- og teknologiområder. 
+
+''Forretningsmessig endring (1=ingen, 2=liten, 3=større) 1''
+
+Konsekvens av forretningsmessig endring: Ingen.
+
+! Prognose på penger og ressurser (regnskapstall oppdatert for sept)
+* Finansieringskilde: Dette er et egenkapitalfinansiert tiltak.
+* Kostnadsramme for 2026: 9,0 MNOK, Årsprognose per september: 6,5 MNOK.
+* Runrate 12 mnd. pr. september 4,2 MNOK. Lavere runrate skyldes at tiltaket hadde oppstart først i august. 
+* Status ressursbehov/kapasitet: Tiltaket er bemannet med 4,2 årsverk egne ansatte.
+

@@ -1,7 +1,9 @@
-TjenesteID: 40055
+TjenesteID: 30000164
 created: 20260330065208645
-modified: 20260917104541756
-revision: 0
+modified: 20261111114547228
+powerbi: https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=c685682c0e0e3a08e148
+powerbi-tekst: Oversikt Pasientens rekvisisjoner (Power BI)
+revision: 1
 tags: 2025 2026 [[Divisjon Helsepersonell]] [[Satsing for fart]] [[Ekstern tjeneste]]
 title: Pasientens rekvisisjoner
 tjenesteeier: Øyvind Kvennås

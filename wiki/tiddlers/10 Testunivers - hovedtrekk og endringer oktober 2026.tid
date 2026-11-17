@@ -1,0 +1,41 @@
+TjenesteID: 30000074
+created: 20261104122318182
+modified: 20261112094447895
+period: 2026-10
+revision: 7
+tags: Styring [[Styring Relatert tjeneste]] [[Divisjon Helsepersonell]] 2026 Oktober Testunivers [[Forretningsmessig endring:2]]
+title: 10 Testunivers - hovedtrekk og endringer oktober 2026
+type: text/vnd.tiddlywiki
+
+! Hovedtrekk og endringer
+
+*Hovedfokus på å legge til rette for selvbetjening med syntetiske virksomheter, samt tilgjengeliggjøring av syntetiske helsedata (pasientens prøvesvar).
+*Endringer i teamet: Rekruttering av fast ansatte (to stykker) er påstartet. Tre innleide har startet.
+*MVP av nedlastbart testunivers for PPS er godt i gang med mål om å produksjonssette en tjeneste i løpet av Q4. Det jobbes med ROS i denne måneden
+*Vi ser at MVP som er laget er ikke robust nok og vi startet litt på nytt for å få med sikkerhet og robusthet fra starten av
+
+''Forretningsmessig endring (1=ingen, 2=liten, 3=større): 2''
+
+Konsekvens av forretningsmessig endring: Lavere bemanning i en periode kan føre til saktere fart og vi bygger fortsatt kompetanse i teamet. NHN-encoder er hverken kraftig eller intelligent nok, dette hindrer fart.
+
+! Leveranser
+
+<<list-links filter:"[tag[Leveranse]tag[Oktober]tag[2026]tag[Testunivers]]">>
+
+
+! Prognose på penger og ressurser (IKKE OPPDATERT; VENTER PÅ TALL)
+
+* Er en relatert tjeneste som finansieres med forskriftsfestede midler hentet fra alle nasjonale e-helseløsninger innad i divisjon Helsepersonell.
+* Opprinnelig ramme: 20,6 mnok, endret til 21,6 mnok.
+* Budsjett 20,8 mnok
+* Prognose for året: 25,1 mnok. (samme nivå som fra forrige mnd)
+* Runrate for året: 24,6 mnok.  (12 mnd)
+
+* Redegjør for status opp mot prognoser og økonomiske rammer for de oppgavene vi skal levere.
+
+* Status ressursbehov/kapasitet: Vi har fortsatt sykdom i teamet som tar ned kapasitet noe, men det håndteres.
+* Andre opplysninger som bør nevnes: NHN encoder dekker ikke dagens behov for agentisk utvikling
+
+Link til økonomirapport i powerbi
+
+<a href="https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=Bookmark9025ca7215f00744e172">Oversikt Testunivers (Power BI)</a>

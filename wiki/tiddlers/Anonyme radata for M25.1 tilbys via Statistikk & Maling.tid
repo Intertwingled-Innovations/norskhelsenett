@@ -1,0 +1,19 @@
+TjenesteID: 40034
+created: 20261025122638683
+modified: 20261025123310200
+period: 2026-10
+revision: 0
+tags: Leveranse 2026 Oktober Reseptformidleren [[Tilby anonyme rådata til sektoren]] [[Divisjon Helsepersonell]]
+title: Anonyme rådata for M25.1 tilbys via Statistikk & Måling
+type: text/vnd.tiddlywiki
+
+Anonyme rådata for M25.1 (PLL og multidose melding) sendes løpende til felles tjenesten Statistikk & Måling. Disse data kan benyttes til å oppdatere NHN sitt dashboard i Power BI og sektoren/andre interesserte kan hente rådata via API til eget datavarehus.
+
+For å være sikker på at opplysningene er anonyme er det et lite antall informasjonselementer som deles om M25.1:
+
+*dato
+*meldingstype (M25.1)
+*oppføring
+*seponering
+
+Verdi av leveransen: det er nå mulig å utarbeide statistikk om hvor mange legemidler som er i en PLL (polyfarmasi).

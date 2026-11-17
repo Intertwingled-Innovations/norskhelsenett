@@ -1,0 +1,12 @@
+created: 20261011182822388
+modified: 20261011183139919
+revision: 0
+tags: Leveranse 2026 [[Pasientens rekvisisjoner]] September [[Målsetting for pasientens rekvisisjoner: Etablere en API-tjeneste for registrering og utlevering av rekvisisjoner]] [[Resultat for pasientens rekvisisjoner: Gjennomføre en utprøvingspilot]]
+title: Leveranse Parek: Utprøving er startet i Helse Nord 1
+type: text/vnd.tiddlywiki
+
+! Mål
+Etablere en API-tjeneste for registrering og utlevering av rekvisisjoner
+
+! Levert
+* API for ekstern prøvetaking er satt i produksjon. Dette er for tilfeller der prøvetaking skjer ved sykehus i stedet for hos fastlegen.

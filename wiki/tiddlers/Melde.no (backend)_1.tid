@@ -1,0 +1,18 @@
+created: 20261012075710690
+modified: 20261012082634617
+revision: 0
+title: Melde.no (backend)
+type: text/vnd.tiddlywiki
+
+!!! Melde.no informasjonstjeneste
+
+
+Dette er en placeholder for backend på løsningen [[Melde.no]]. Kun for rapportering og oversikt, ettersom vi har to forskjellige Tjenesteeiere/team for frontend og backend.
+
+!Målsetting
+
+<<list-links filter:"[tag[Målsetting]tag[2026]tag<currentTiddler>]">>
+
+! Styring, 2026
+
+<<list-links filter:"[tag[Styring Ekstern tjeneste]tag[2026]tag<currentTiddler>]">>

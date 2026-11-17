@@ -1,0 +1,24 @@
+TjenesteID: 40034
+created: 20261025123325888
+modified: 20261104133914263
+period: 2026-10
+revision: 1
+tags: Leveranse 2026 Oktober Reseptformidleren [[Tilby anonyme rådata til sektoren]] [[Divisjon Helsepersonell]]
+title: Anonyme rådata for M1 tilbys via Statistikk & Måling
+type: text/vnd.tiddlywiki
+
+Anonyme rådata for M1 (resept) sendes løpende til felles tjenesten Statistikk & Måling. Disse data kan benyttes til å oppdatere NHN sitt dashboard i Power BI og sektoren/andre interesserte kan hente rådata via API til eget datavarehus.
+
+For å være sikker på at opplysningene er anonyme er det et lite antall informasjonselementer som deles om M1:
+
+*meldingstype (M1)
+*forskrivningsdato
+*utløpsdato
+*varegruppekode (legemiddel eller bandasjist varer)
+*reiterasjon
+*mengde
+*antall
+*enhet
+*virkestoff (ATC kode)
+
+Verdi av leveransen: det er mulig å utarbeide enkel statistikk om forskrivningspraksis.

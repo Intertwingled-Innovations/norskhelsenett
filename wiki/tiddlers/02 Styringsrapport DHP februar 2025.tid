@@ -1,5 +1,5 @@
 created: 20250312181620434
-modified: 20260915111340616
+modified: 20261029075707786
 revision: 0
 tags: [[Divisjon Helsepersonell]] Styring [[Oppsummering styring]] 2025 Februar
 title: 02 Styringsrapport DHP februar 2025
@@ -94,18 +94,34 @@ Vedlagt en oversikt over tiltakene:
 * Kostnadsfordelingen fra interne tjenester i egen divisjon til tjenester under forvaltning av helsenettet er betraktelig lavere enn budsjett. Dette virker rart og må følges opp mot sentral økonomi.
 
 
+! Oppfølging Eksterne tjenester
 
-! Oppfølging pr. Tiltak
+!!!Satsing for fart finansiert av NHN
 
-<<list-links filter:"[tag[Styring Tiltak]tag[Februar]tag[2025]]">>
+<<list-links filter:"[tag[Styring Satsing for fart]tag[Februar]tag[2025]]">>
+
+
+
+!!! Oppgaver finansiert av HOD
+
+<<list-links filter:"[tag[Styring Oppgaver fra HOD]tag[Februar]tag[2025]]">>
+
+
+!!! Eksterne tjenester finansiert over forskrift og tjenestepris
+<<list-links filter:"[tag[Styring Ekstern tjeneste]tag[Februar]tag[2025]]">>
+
+
+
+
+!!! Relaterte tjenester finansiert over forskrift
+
+<<list-links filter:"[tag[Styring Relatert tjeneste]tag[Februar]tag[2025]]">>
+
 
 ! Oppfølging pr. Intern tjeneste
 
 <<list-links filter:"[tag[Styring Intern tjeneste]tag[Februar]tag[2025]]">>
 
-! Oppfølging pr. Ekstern tjeneste
-
-<<list-links filter:"[tag[Styring Ekstern tjeneste]tag[Februar]tag[2025]]">>
 
 
 

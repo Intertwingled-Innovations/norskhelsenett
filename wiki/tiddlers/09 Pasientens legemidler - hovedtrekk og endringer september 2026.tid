@@ -1,0 +1,22 @@
+TjenesteID: 40169
+created: 20261006093805518
+modified: 20261007071431497
+revision: 0
+tags: [[Kjernejournal Pasientens legemidler]] [[Styring Ekstern tjeneste]] [[Forretningsmessig endring:1]] 2026 September
+title: 09 Pasientens legemidler - hovedtrekk og endringer september 2026
+type: text/vnd.tiddlywiki
+
+!Hovedtrekk og endringer
+
+*Data fra reseptformidleren leses kontinuerlig inn i ny backend i produksjon
+*Vi planlegger produksjonssetting av ny backend inneværende sprint. 
+*Design av nytt API pågår, en ansatt og en innleid jobber med dette. Plan for ferdigstilling er innen utgangen av november.
+
+!Penger og ressurser - ikke oppdatert ennå
+
+* Finansiering Forskriftsfestet pasientjournal med ramme 12,1 mnok i 2026.
+* Prognose pr. september 8,4 mnok. 
+Vi tror fortsatt at vi vil holde oss innenfor tildelt ramme på 12,1 MNOK i 2026. Pådraget andre halvår vil være høyere enn hittil i år.
+
+
+https://app.powerbi.com/Redirect?action=OpenReport&appId=6b2c0868-17a5-4050-a66c-e55f8a394c78&reportObjectId=2d7d01c3-db91-4731-bb68-8724b49c798a&ctid=e3dac4b3-9b0b-4f41-8623-9392d0d566dc&reportPage=ab265f40bbbad51c5a74&pbi_source=appShareLink&portalSessionId=7bac47ee-43a7-4011-9bc0-0f83f2c5ac36

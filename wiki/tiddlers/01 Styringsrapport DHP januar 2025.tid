@@ -1,5 +1,5 @@
 created: 20250211154445237
-modified: 20260915111450462
+modified: 20261029075544105
 revision: 0
 tags: [[Divisjon Helsepersonell]] Styring [[Oppsummering styring]] 2025 Januar
 title: 01 Styringsrapport DHP januar 2025
@@ -82,17 +82,33 @@ Vedlagt en oversikt over tiltakene hvor prognose reflekterer inneværende arbeid
 
 
 
-! Oppfølging pr. Tiltak
+! Oppfølging Eksterne tjenester
 
-<<list-links filter:"[tag[Styring Tiltak]tag[Januar]tag[2025]]">>
+!!!Satsing for fart finansiert av NHN
+
+<<list-links filter:"[tag[Styring Satsing for fart]tag[Januar]tag[2025]]">>
+
+
+
+!!! Oppgaver finansiert av HOD
+
+<<list-links filter:"[tag[Styring Oppgaver fra HOD]tag[Januar]tag[2025]]">>
+
+
+!!! Eksterne tjenester finansiert over forskrift og tjenestepris
+<<list-links filter:"[tag[Styring Ekstern tjeneste]tag[Januar]tag[2025]]">>
+
+
+
+
+!!! Relaterte tjenester finansiert over forskrift
+
+<<list-links filter:"[tag[Styring Relatert tjeneste]tag[Januar]tag[2025]]">>
+
 
 ! Oppfølging pr. Intern tjeneste
 
 <<list-links filter:"[tag[Styring Intern tjeneste]tag[Januar]tag[2025]]">>
-
-! Oppfølging pr. Ekstern tjeneste
-
-<<list-links filter:"[tag[Styring Ekstern tjeneste]tag[Januar]tag[2025]]">>
 
 
 

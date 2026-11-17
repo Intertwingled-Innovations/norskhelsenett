@@ -1,5 +1,5 @@
 created: 20260526143103743
-modified: 20260702072809283
+modified: 20261029065547976
 revision: 0
 tags: [[Divisjon Helsepersonell]] Styring [[Oppsummering styring]] 2026 Mai
 title: 05 Styringsrapport DHP mai 2026
@@ -146,35 +146,34 @@ De største endringene fra de første estimatene:
 <a href="https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/ea3a3a01-f771-47b9-bb22-28bdc2a40f64/7dd736d8e8ad9587fd33?experience=power-bi&bookmarkGuid=7d4396765667c4ab7c29">Helsenettet inkludert VKP pr 31.05.2026</a>
 
 
+! Oppfølging Eksterne tjenester
+
+!!!Satsing for fart finansiert av NHN
+
+<<list-links filter:"[tag[Styring Satsing for fart]tag[Mai]tag[2026]]">>
 
 
-! Oppfølging Satsning for fart
 
-<<list-links filter:"[tag[Styring Satsning for fart]tag[Mai]tag[2026]]">>
+!!! Oppgaver finansiert av HOD
+
+<<list-links filter:"[tag[Styring Oppgaver fra HOD]tag[Mai]tag[2026]]">>
+
+
+!!! Eksterne tjenester finansiert over forskrift og tjenestepris
+<<list-links filter:"[tag[Styring Ekstern tjeneste]tag[Mai]tag[2026]]">>
 
 
 
-! Oppfølging mandater
 
-<<list-links filter:"[tag[Styring Tiltak]tag[Mai]tag[2026]]">>
+!!! Relaterte tjenester finansiert over forskrift
 
+<<list-links filter:"[tag[Styring Relatert tjeneste]tag[Mai]tag[2026]]">>
 
 
 ! Oppfølging pr. Intern tjeneste
 
 <<list-links filter:"[tag[Styring Intern tjeneste]tag[Mai]tag[2026]]">>
 
-
-
-! Oppfølging pr. Relatert tjeneste
-
-<<list-links filter:"[tag[Styring Relatert tjeneste]tag[Mai]tag[2026]]">>
-
-
-
-! Oppfølging pr. Ekstern tjeneste
-
-<<list-links filter:"[tag[Styring Ekstern tjeneste]tag[Mai]tag[2026]]">>
 
 
 

@@ -1,7 +1,9 @@
-TjenesteID: 40031
+TjenesteID: 30000087
 created: 20250603141226340
-modified: 20260915082608179
-revision: 0
+modified: 20261111120446856
+powerbi: https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=Bookmark19f8e267b312397c330d
+powerbi-tekst: Oversikt Autentisering og autorisasjon
+revision: 1
 tags: [[Divisjon Helsepersonell]] 40031 2026 [[Ekstern tjeneste]]
 title: Autentisering og autorisasjon
 tjenesteeier: Ragnhild Varmedal

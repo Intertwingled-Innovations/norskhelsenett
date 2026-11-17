@@ -1,0 +1,19 @@
+TjenesteID: 40044
+created: 20261006182904493
+modified: 20261009105439483
+revision: 0
+tags: Leveranse [[Team SFM]] 2026 [[Forvalte SFM i 2026 for alle segmenter]] September [[SFM drift og forvaltning]]
+title: Leveranse SFM: Fjernet administrasjonsfunksjonalitet
+type: text/vnd.tiddlywiki
+
+Mål: Implementere forbedringer i arkitektur, implementasjon og deployment - kode, prosesser og ansvar.
+
+Levert:
+
+*Fjernet administrasjonsfunksjonalitet
+
+Effekten av dette er økt fokus på SFM kjernefunksjonalitet, som igjen gjør forvaltningen mer effektiv
+
+
+
+

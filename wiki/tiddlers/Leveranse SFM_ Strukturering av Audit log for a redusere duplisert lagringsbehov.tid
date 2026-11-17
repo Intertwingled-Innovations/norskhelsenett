@@ -1,0 +1,17 @@
+TjenesteID: 40044
+created: 20261006183223697
+modified: 20261009110453832
+revision: 0
+tags: Leveranse [[Team SFM]] 2026 [[Tiltak for ytterligere stabilisering, håndtere økt volum og opprettholde fart i leveranser]] September [[SFM drift og forvaltning]]
+title: Leveranse SFM: Strukturering av Audit log for å redusere duplisert lagringsbehov
+type: text/vnd.tiddlywiki
+
+Mål: Implementere forbedringer i arkitektur, implementasjon og deployment - kode, prosesser og ansvar.
+
+Levert:
+
+* Leveranse SFM: Strukturering av Audit log for å redusere duplisert lagringsbehov
+
+Effekten av dette er enklere mulighet til å hente ut Audit log ved behov og reduserte lagringskostnader
+
+

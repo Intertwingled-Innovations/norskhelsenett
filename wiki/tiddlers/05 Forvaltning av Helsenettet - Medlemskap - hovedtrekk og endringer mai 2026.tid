@@ -1,8 +1,8 @@
 TjenesteID: 40173
 created: 20260522073455920
-modified: 20260609113412591
+modified: 20261029150541724
 revision: 0
-tags: [[Divisjon Helsepersonell]] [[Styring Ekstern tjeneste]] 2026 [[Forvaltning av Helsenettet - Medlemskap i 2026]] [[Forretningsmessig endring:2]] Mai
+tags: [[Divisjon Helsepersonell]] [[Styring Ekstern tjeneste]] 2026 [[Forvaltning av Helsenettet - Medlemskap]] [[Forretningsmessig endring:2]] Mai
 title: 05 Forvaltning av Helsenettet - Medlemskap - hovedtrekk og endringer mai 2026
 type: text/vnd.tiddlywiki
 
@@ -16,7 +16,7 @@ type: text/vnd.tiddlywiki
 ''Forretningsmessig endring 2''  //(1=ingen, 2=liten, 3=større)//
 
 !Leveranser denne måned: 
-<<list-links filter:"[tag[Leveranse]tag[Mai]tag[2026]tag[Forvaltning av Helsenettet - Medlemskap i 2026]]">>
+<<list-links filter:"[tag[Leveranse]tag[Mai]tag[2026]tag[Forvaltning av Helsenettet - Medlemskap]]">>
 
 ! Prognose på penger og ressurser
 *Finansiering via medlemsinntekt. 

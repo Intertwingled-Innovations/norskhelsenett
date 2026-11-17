@@ -1,5 +1,5 @@
 created: 20260904134935954
-modified: 20260917112723690
+modified: 20261009064625799
 revision: 0
 tags: [[Divisjon Helsepersonell]] Styring [[Oppsummering styring]] 2026 August
 title: 08 Styringsrapport DHP august 2026
@@ -153,17 +153,18 @@ De største endringene fra de første estimatene:
 
 !!!Satsing for fart finansiert av NHN
 
-<<list-links filter:"[tag[Styring Satsning for fart]tag[August]tag[2026]]">>
+<<list-links filter:"[tag[Styring Satsing for fart]tag[August]tag[2026]]">>
 
 
 
 !!! Oppgaver finansiert av HOD
 
-<<list-links filter:"[tag[Styring Tiltak]tag[August]tag[2026]]">>
+<<list-links filter:"[tag[Styring Oppgaver fra HOD]tag[August]tag[2026]]">>
 
 
 !!! Eksterne tjenester finansiert over forskrift og tjenestepris
 <<list-links filter:"[tag[Styring Ekstern tjeneste]tag[August]tag[2026]]">>
+
 
 
 

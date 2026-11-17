@@ -1,0 +1,31 @@
+TjenesteID: 40174
+created: 20261013131853507
+modified: 20261013140158990
+period: 2026-10
+revision: 0
+tags: Styring [[Styring Ekstern tjeneste]] [[Divisjon Helsepersonell]] 2026 [[Helsenettet.no og Medlemstjenesten]] [[Forretningsmessig endring:1]] September
+title: 09 Helsenettet.no og Medlemstjenesten - hovedtrekk og endringer september 2026
+type: text/vnd.tiddlywiki
+
+! Hovedtrekk og endringer
+Tjenesten er flyttet over til Vitistack og alle Tanzu-cluster avvikles i løpet av måneden. Gjennopprettingsplan er opprettet, og gjennopprettingsøvelse er gjennomført. Overgangen til Devops er vellykket og teamet begynner å få god kontroll på drift av tjenesten.
+
+Stadig nye medlemmer kommer til - milepælen 10000 er passert, og det er forventet at 11000 passeres innen utgangen av oktober. 
+
+''Forretningsmessig endring 1''
+
+Konsekvens av forretningsmessig endring:
+Helsevirksomheter blir medlem og bestiller tjenester. Tjenesten driftes forsvarlig og vil kunne gjenopprettes om cluster og kjøremiljø skulle bli utsatt for noe. 
+
+! Prognose på penger og ressurser
+
+* Hvordan finansieres tjenesten: Forskriftsfestet pasientjournal.
+* Hva er rammen for året? 26,7 MNOK
+* Hvordan ligger vi an i prognose for året opp i mot finansieringsrammer for året? Prognosen ligger på 24 MNOK, noe under rammen for året.
+* Hvordan er runrate for året opp i mot prognose og finansieringsramme for året? Hva er årsak til avvik? Runrate ligger på 23.8 MNOK, som er godt i tråd med prognosen for året. 
+* Status ressursbehov/kapasitet: Kapasiteten i teamene er nå slik som ønsket i forhold til behovet.
+
+
+Link til økonomirapport i powerbi
+
+<a href="https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=3b516068cd929b01e801">Oversikt Helsenettet.no og Medlemstjenesten (Power BI)</a>

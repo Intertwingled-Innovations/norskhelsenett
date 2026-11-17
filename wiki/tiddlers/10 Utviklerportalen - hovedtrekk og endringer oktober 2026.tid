@@ -1,0 +1,33 @@
+TjenesteID: 30000270
+created: 20261111083030967
+modified: 20261112101533989
+revision: 4
+tags: [[Divisjon Helsepersonell]] 2026 Utviklerportalen [[Styring Intern tjeneste]] [[Forretningsmessig endring:1]] Oktober
+title: 10 Utviklerportalen - hovedtrekk og endringer oktober 2026
+type: text/vnd.tiddlywiki
+
+<<list-links filter:"[tag[]tag[Tiltak]]">>
+
+! Hovedtrekk og endringer
+
+* Arbeidet med å etablere en enhetlig informasjonsarkitektur (IA) på tvers av tjenester.
+* Flyttet besøksstatistikken (Matomo) til samme instans som benyttes av nhn.no. Dette gjør det mulig å avvikle en separat Matomo-instans som tidligere ble forvaltet av Team plattform.
+* Etablert ny prosess for utrulling (deployment).
+* Gjennomført en Åpen fredag-sesjon om analysearbeid knyttet til KI og utviklerportalen.
+* Gjennomført kompetansehevende aktiviteter i teamet.
+* Utforsket alternative tekniske løsninger, inkludert publiseringssystem (CMS), statisk nettstedsgenerator (SSG) og egenutviklet løsning.
+* Utforsket videreutvikling av visuell design.
+* Utført løpende feilretting og forvaltning av løsningen.
+
+''Forretningsmessig endring (1=ingen, 2=liten, 3=større) 1''
+
+Konsekvens av forretningsmessig endring: Ingen.
+
+! Prognose på penger og ressurser
+
+* Finansieringskilde: Intern støttetjeneste som allokeres til eksterne tjenester i divisjonen
+* Budsjett for året: Tjenesten opprettet i 2026 og var ikke med i budsjettet
+* Prognose for året pr. oktober: 3,1 MNOK
+* Run rate for året 12 mnd pr. oktober: 2,4 MNOK. Runrate ligger under prognose siden tjenesten først kom i fart fra august.
+* Status ressursbehov/kapasitet: 
+* Andre opplysninger som bør nevnes: 

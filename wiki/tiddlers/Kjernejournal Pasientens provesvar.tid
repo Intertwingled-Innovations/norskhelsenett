@@ -1,8 +1,9 @@
-TjenesteID: 40170
+TjenesteID: 30000167
 created: 20240123121716421
-modified: 20260915113019247
-revision: 0
-tags: [[Divisjon Helsepersonell]] [[Team Nilar]] [[Domene Samhandlingsplattform]] 2025 2026 [[Ekstern tjeneste]]
+modified: 20261111114724400
+powerbi: https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=a854d30a77c23607b870
+revision: 1
+tags: [[Divisjon Helsepersonell]] [[Team Nilar]] [[Domene Samhandlingsplattform]] 2025 2026 [[Ekstern tjeneste]] [[Oppgaver fra HOD]]
 title: Kjernejournal Pasientens prøvesvar
 tjenesteeier: Øyvind Kvennås
 type: text/vnd.tiddlywiki

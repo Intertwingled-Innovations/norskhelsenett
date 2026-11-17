@@ -1,7 +1,9 @@
-TjenesteID: 40171
+TjenesteID: 30000274
 created: 20240317131339583
-modified: 20260915112816885
-revision: 0
+modified: 20261111125303246
+powerbi: https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=56573aa0b28de9e08460
+powerbi-tekst: Oversikt KJ Pasientens journaldokumenter (Power BI)
+revision: 1
 tags: [[Divisjon Helsepersonell]] [[Team Dokumentdeling]] [[Domene Samhandlingsplattform]] 2025 2024 2026 [[Ekstern tjeneste]]
 title: Kjernejournal Pasientens journaldokumenter
 tjenesteeier: Øyvind Kvennås

@@ -1,0 +1,35 @@
+created: 20261009130637629
+modified: 20261009135412918
+period: 2026-09
+revision: 0
+tags: Styring [[Styring Intern tjeneste]] [[Divisjon Helsepersonell]] 2026 September Saku [[Forretningsmessig endring:2]]
+title: 09 Saku - hovedtrekk og endringer september 2026
+type: text/vnd.tiddlywiki
+
+! Hovedtrekk og endringer
+* Avsluttet gamle tanzu clustre etter migrering til Viti, ellers ingen større endringer utført på tjenesten.
+* Tjenesten har fått en ''betydelig bruk i NHN'' og bidrar med stor nytteverdi. Team på tvers i NHN rapporterer at de ''ikke kan benytte ESM'', spesielt til utgående svar til eksterne og benytter SAKU til dette.
+* Det er mange forespørsler på endringer eller nye funksjoner, disse vil ikke bli utført med mindre divisjonsdirektør godkjenner. Det er blant annet ønske om API-støtte mot andre verktøy fra HelseCERT, monitorering på saker for vaktroller og ny funksjonalitet for å støtte medlemsforvaltning, der automasjon ikke dekker behovet og KD må gjøre manuelle prosedyrer. På grunn av anskaffelse av nytt verktøy hos KD og begrensning i antall timer, er ikke dette noe som vil prioriteres med mindre divisjonsdirektør godkjenner.
+
+! Statistikk
+* Antall aktive unike brukere i september måned: ''363 stk''.
+* Antall innkommende e-post (saker og innkommende svar på saker) i september måned: ''4.592 stk.''
+* Antall utsendte e-post (svar på saker) september: ''12.374 stk.''
+* Opprettet ''2.262'' saker via API fra Flow Form. Dette er innmeldte skjema fra Medlemstjenesten som KD følger opp med manuelle rutiner.
+
+''Forretningsmessig endring (1=ingen, 2=liten, 3=større) 2''
+
+Konsekvens av forretningsmessig endring:
+Endring i team sammensetning. Utvikler ressurs fra Legemiddelgrunndata flyttes til Team Statistikk og måling for å erstatte utvikler som sluttet i teamet. Fordeles mellom SAKU og Statistikk og måling tjenestene.
+
+! Prognose på penger og ressurser
+
+* SAKU er en intern støttetjeneste som finansieres av eksterne tjenester i Divisjon Helsepersonell
+* Påløpt kostnad pr. september 0,8 mnok
+* Prognose helår 2026 pr. september 1,4 mnok 
+* ''Ressursbruk er begrenset til maks 1350 timer fra mai til desember i 2026''. Vi ser ut til å være innenfor denne rammen på dette tidspunkt med mindre vi skal utføre endringer på tjenesten etter forespørsler som nevnt over. 
+
+
+Link til økonomirapport i powerbi
+
+<a href="https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ad6307c59006ac4e200e?experience=power-bi&bookmarkGuid=08866679aca56c91f517">Oversikt Saku (Power BI)</a>

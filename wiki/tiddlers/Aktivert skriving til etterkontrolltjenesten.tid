@@ -1,0 +1,12 @@
+created: 20261004135601959
+modified: 20261004140007279
+revision: 0
+tags: [[Ta i bruk etterkontroll tjenesten]] Reseptformidleren [[RF på SHP løsningsmønster - fase 1]] Leveranse 2026 September
+title: Aktivert skriving til etterkontrolltjenesten
+type: text/vnd.tiddlywiki
+
+Skriving til etterkontroll tjenesten er aktivert.
+
+Det vil være nødvendig å samle historikk i omkring ett år før den gamle løsningen kan avvikles fordi eksisterende data ikke er tilstrekkelig detaljert til å migrere dem til etterkontroll tjenesten. Hvis innbygger ikke skal få dårligere informasjon enn idag må vi samle historikk før Helsenorge henter innsyn fra etterkontroll tjenesten.
+
+''Verdi av leveranse:'' vi har tatt i bruk felleskomponent for etterkontroll og dette vil ivareta innbyggers behov og rettigheter bedre enn dagens løsning. Det legger til rette for avvikling av lokal løsning i rf og for fremtidige krav som følger av EHDS om bl a å kunne avdekke unormale bruksmønstre (for eksempel snoking).

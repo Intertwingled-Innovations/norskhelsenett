@@ -1,0 +1,40 @@
+TjenesteID: 30000130
+created: 20261012070232386
+modified: 20261112072954536
+revision: 1
+tags: [[Divisjon Helsepersonell]] [[Styring Ekstern tjeneste]] 2026 [[Forretningsmessig endring:1]] MyHealth@EU
+title: 09 Myhealth - hovedtrekk og endringer september 2026
+type: text/vnd.tiddlywiki
+
+
+
+! Hovedtrekk og endringer
+Litt etter plan.
+
+Vi har forberedt oss for Upgrade samt ny PET med nye land. 
+
+*Deltatt i bootcamp for wave 10 med to stk. 
+*Pilot er i gang
+*PPT mot Polen, Estland, Nederland og Finland er gjennomført.
+*Det jobbes aktivt med å koble seg mot nye land og vi venter på godkjenning for å få kjøre produksjonsstest med ePrescription i Patient Summary.
+*Begynte i mai såvidt med jobben med å etablere Patient Summary for å være klar til høstens PRE PPT
+
+I 2026 skal vi 
+*videreutvikle og forvalte løsningen som ble godkjent 2025
+*etablere eDispansation for utenlandske resepter
+*etablere NCP-A og starte test med norsk PS og eP
+
+''Forretningsmessig endring (1=ingen, 2=liten, 3=større) 1''
+
+Konsekvens av forretningsmessig endring:
+
+
+! Prognose på penger og ressurser
+* Finansieringskilde: Offetntlig tilskudd post 70 MyHealth. Ramme 2026 15,5 MNOK 
+* Liggerlitt bak på oppgaver, stramt budsjett.
+* Årsprognose (pr. september) 16,0 MNOK, noe over ramme. Runrate 12 mnd (pr. september) 15,7 MNOK. Vi har styrt mot 15,5 og bruker mindre timer enn tidligere budsjettert for å komme på skiva. Dette sliter på ressursene da det ikke er noe slingringsrom.
+* Skulle hatt en ekstra ressurs, men har ikke midler til dette, dette førte til at vi ikke fikk koblet mot nye land før sommeren.
+
+
+
+<a href="https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=Bookmark11acc8bf8ba654e01398">Oversikt MyHealth (Power BI)</a>

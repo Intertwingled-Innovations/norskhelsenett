@@ -1,6 +1,6 @@
 created: 20260609074602813
-modified: 20260904074600376
-revision: 0
+modified: 20261105071250756
+revision: 1
 tags: 2026 [[Divisjon Helsepersonell]]
 title: Forretningsmessig endring
 type: text/vnd.tiddlywiki
@@ -10,17 +10,17 @@ Denne tiddlien skal oppsummere forretningsmessig endring listet fra 1-3 i de uli
 Forretningsmessig endring 3:
 
 
-<<list-links filter:"[tag[Forretningsmessig endring:3]tag[2026]tag[August]]">>
+<<list-links filter:"[tag[Forretningsmessig endring:3]tag[2026]tag[Oktober]]">>
 
 Forretningsmessig endring 2:
 
-<<list-links filter:"[tag[Forretningsmessig endring:2]tag[2026]tag[August]]">>
+<<list-links filter:"[tag[Forretningsmessig endring:2]tag[2026]tag[Oktober]]">>
 
 
 
 Forretningsmessig endring 1:
 
-<<list-links filter:"[tag[Forretningsmessig endring:1]tag[2026]tag[August]]">>
+<<list-links filter:"[tag[Forretningsmessig endring:1]tag[2026]tag[Oktober]]">>
 
 
 

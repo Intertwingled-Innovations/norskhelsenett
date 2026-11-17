@@ -1,0 +1,16 @@
+created: 20261004142256595
+modified: 20261004142843055
+revision: 0
+tags: Reseptformidleren [[Forenkling og opprydding i dagens løsning (RF)]] 2026 Leveranse September
+title: RF i OSL for kortere tid for failover
+type: text/vnd.tiddlywiki
+
+Status for RF i forhold til reetablering ved langvarig utfall av datasentre i Trondheim.
+
+*Det er etablert 6 maskiner som skal kunne overta ved lengre utfall i Trondheim.
+*Maskinene er rullert inn i plattformen, og har samme oppsett som de i Trondheim.
+*Maskinene er satt opp med reduserte resurser, som skal kunne skaleres raskt opp ved behov.
+*Speil av filområde og database eksisterer allerede i Oslo.
+*Byggserver i Oslo får speilet ned driftsrepo og kode repo en gang i døgnet som en ekstra backup.
+
+Verdien av leveransen er å få ned tiden det tar å overføre driften til Oslo til under ett døgn (tidligere estimert ca 1 uke).

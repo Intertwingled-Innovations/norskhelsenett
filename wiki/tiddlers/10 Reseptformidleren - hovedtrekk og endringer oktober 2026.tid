@@ -1,0 +1,40 @@
+TjenesteID: 30000120
+created: 20261103081401250
+modified: 20261112073732346
+period: 2026-10
+revision: 2
+tags: Styring [[Styring Ekstern tjeneste]] [[Divisjon Helsepersonell]] 2026 Oktober Reseptformidleren [[Forretningsmessig endring:1]]
+title: 10 Reseptformidleren - hovedtrekk og endringer oktober 2026
+type: text/vnd.tiddlywiki
+
+! Hovedtrekk og endringer
+
+Helsedirektoratet har besluttet at de ikke vil klage på vedtaket fra Datatilsynet om at kravet om konfidensialitet er brutt for de berørte ifm feilen vi gjorde i håndtering av personverninnstillinger. Den medførte at vi har delt opplysninger (til helsepersonell) om 2396 personer som ikke skulle vært delt i perioden 30.04.25 - 15.11.25.
+
+Vi har innledet et samarbeid med Difa om etablering av et felles målbilde knyttet til utleverer rollen og hvordan reseptformidleren, Eik og kjedenes løsninger best kan støtte nåværende prosesser og lett kan tilpasses eventuelle nye prosesser.
+
+!Modernisering av reseptformidleren
+
+*EDI 2.0 - denne aktiviteten har vært skjøvet i tid fordi vi ikke hadde tilstrekkelig innsikt i avhengigheter på tvers av tjenester. Når en ny EPJ skal integrere med flere tjenester fra NHN så tilbyr noen EDI 2.0, mens reseptformidleren pt ikke har full støtte for EDI 2.0. Denne problemstillingen har nå høy prioritet å få løst slik at det ikke hindrer fremdrift hos nye aktører.
+*"RF 2" fokusområder er aktiv/aktiv arkitektur, sentral mengdeberegning, pipeline og håndtering av registre.
+*MyHealth@EU ePrescription og eDispensation utvikles i sammenheng med dagens reseptformidler fordi det skal i test før vi er kommet langt nok med RF 2. Funksjonaliteten lages slik at den lett kan flyttes til "RF 2".
+*anonyme rådata - vi deler nå informasjon (elementer) fra M1 og M25.1 med statistikk & måling. Arbeidet fortsetter med noen flere elementer fra M1 og M25.1 og informasjon fra flere meldingstyper blir lagt til løpende.
+*Sikkerhet - CAT teamet skal utføre pentest av rekvirent webservice med HelseID, dette skulle vært gjennomført før sommeren. CAT teamet har skjøvet på dette og det er fortsatt ikke gjennomført.
+
+
+Det er ingen forretningsmessig endring som har negative konsekvenser.
+
+
+! Prognose på penger og ressurser - ikke oppdatert for oktober ennå
+
+* Finansieringskilde: Forskriftsfestet pasientjournal E-resept, ramme 2026 94,2 MNOK
+* Budsjett for året: 85,6 MNOK
+* Prognose for året pr. oktober: 75,8 MNOK
+* Run rate for året 12 mnd pr. oktober: 73,6 MNOK. Forventet økt pådrag ift eget testmiljø for utlevering (Eik og Orion) kommer senere enn planlagt pga forsinkelse med etablering. Høyere sykefravær enn det som er lagt til grunn i prognose.
+* Status ressursbehov/kapasitet: Vi har for lite kapasitet til driftsoppgaver pga sykefravær og at en nøkkelressurs går over i annen stilling i NHN. Det er ønskelig å rekruttere en ansatt med driftskompetanse til teamet. I tillegg planlegger vi innleie av ytterligere to utviklere fra 2027. Dette forberedes nå.
+* Andre opplysninger som bør nevnes: kost for bruk av KI vil tilkomme.
+
+
+Link til økonomirapport i powerbi
+
+<a href="https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=Bookmarkab9171eafbc4217a5bac">Oversikt Reseptformidleren</a>

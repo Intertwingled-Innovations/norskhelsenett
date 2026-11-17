@@ -1,0 +1,16 @@
+TjenesteID: 40169
+created: 20261025121435262
+modified: 20261025122234290
+period: 2026-10
+revision: 0
+tags: Leveranse 2026 Oktober [[Kjernejournal Pasientens legemidler]] [[Divisjon Helsepersonell]] [[Tilby ny backend til eksisterende KJ legemiddel API]]
+title: Ny backend for legemiddelopplysninger i produksjon
+type: text/vnd.tiddlywiki
+
+Eksisterende API'er får nå sine data fra en ny backend.
+
+Verdi av leveransen:
+*Forsinkelse i oppdatering av legemiddelinformasjon i kjernejournal fra reseptformidleren er eliminert
+*Ytelsen er bedre enn med gammel løsning
+*Ny løsning er mer driftssikker, færre steg
+*Ny løsning er basert på samhandlingsplattformens løsningsmønster

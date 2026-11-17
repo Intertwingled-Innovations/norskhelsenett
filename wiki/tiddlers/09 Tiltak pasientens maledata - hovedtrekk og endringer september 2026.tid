@@ -1,0 +1,33 @@
+TjenesteID: 30000165
+created: 20261011204159341
+modified: 20261111115203719
+revision: 1
+tags: [[Divisjon Helsepersonell]] 2026 [[Pasientens måledata]] [[Forretningsmessig endring:1]] [[Styring Oppgaver fra HOD]] September
+title: 09 Tiltak pasientens måledata - hovedtrekk og endringer september 2026
+type: text/vnd.tiddlywiki
+
+
+<<list-links filter:"[tag[Tiltaket pasientens måledata 2026]tag[Tiltak]tag[2026]]">>
+
+! Hovedtrekk og endringer
+
+PMD har produksjonssatt API for mottak av målinger direkte.
+PMD er dermed teknisk klart for å ta imot målinger direkte fra systemer som f.eks. Dignio og Tellu på digital hjemmeoppfølging, samt andre typer målinger som CFS.
+
+Divisjon innbygger har laget enkel visning av måledata som kan prøves ut etter hvert.
+
+Deling av CFS mellom Oslo kommune og OUS produksjonssatt i September, hvorpå Oslo kommune delte ca. 10.000 CFS-scoringer for om lag 8000 pasienter.
+Klinikere ved OUS rapporterer at dette gir verdi. Her har vi en populasjon av scoringer som gjør det mer sannsynlig at klinikere ved OUS faktisk finner en CFS-score på pasienten ved oppslag.
+
+Gjennom Pasientens planer så vil målinger fra pasienter med DHO bli delt via PMD. Dignio vil levere målinger direkte til PMD, og fastlegesystemer (WebMed og Pridok) vil hente og vise målinger. Oppstart av denne delingen forventes primo november 2026. 
+
+''Forretningsmessig endring (1=ingen, 2=liten, 3=større) 1''
+
+! Prognose på penger og ressurser
+
+* Finansiering: Offentlig tilskudd - PMD, 8,8 mnok tilfaller vår divisjon og 1 mnok divisjon Innbygger
+* Prognose for året pr. september 6,6 mnok (ingen endring).
+* Runrate kostnader 6,4 mnok. Fortsatt manglende kost på drift (privat sky) - ligger på Felles journalløft.
+** Arbeid i gang for å rydde driftskostnader på riktig sted.
+
+<a href="https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=Bookmark76496cc890038835a416">Oversikt PMD (Power BI)</a>

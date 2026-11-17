@@ -1,9 +1,11 @@
 TjenesteID: 40170
 created: 20250228105943952
-modified: 20260917125837726
+modified: 20261014104037183
+powerbi: https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=a854d30a77c23607b870
 revision: 0
-tags: [[Norsk Helsenett SF]] [[Oppgaver fra HOD]] [[Tiltaket pasientens prøvesvar]] 2025 DigitalSamhandling
+tags: [[Oppgaver fra HOD]] [[Tiltaket pasientens prøvesvar 2024]] 2025 DigitalSamhandling [[Ekstern tjeneste]] [[Divisjon Helsepersonell]]
 title: Tiltaket pasientens prøvesvar 2025
+tjenesteeier: Øyvind Kvennås
 type: text/vnd.tiddlywiki
 
 Tiltaket pasientens prøvesvar i nasjonal kjernejournal skal sikre tilgang til laboratorie- og radiologisvar (prøvesvar), bidra til at informasjon gjenbrukes og at antall prøver, analyser og radiologiske undersøkelser reduseres. Løsningen skal sikre at helsepersonell med tjenstlig behov får tilgang til pasientens laboratorie- og radiologisvar. Hensikten med pasientens prøvesvar er å styrke pasientsikkerheten og tilrettelegge for mer effektiv ressursbruk. I tillegg skal innbyggere få samlet oversikt over egne prøvesvar via helsenorge.

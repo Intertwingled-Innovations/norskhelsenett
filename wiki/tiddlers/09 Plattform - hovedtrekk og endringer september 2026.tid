@@ -1,0 +1,31 @@
+TjenesteID: 30000146
+created: 20261012071245918
+modified: 20261112095959456
+revision: 1
+tags: [[Divisjon Helsepersonell]] [[Styring Intern tjeneste]] Plattform 2026 [[Forretningsmessig endring:1]] September
+title: 09 Plattform - hovedtrekk og endringer september 2026
+type: text/vnd.tiddlywiki
+
+! Hovedtrekk og endringer
+
+Forretingsmessig endring: 1
+
+* Skytjenester tar over daglig drift av Milliways (og alle andre GitLab instanser).
+* Et mer solid driftsapparat prøves ut for Observability Stack.
+* Utvidete muligheter for bruk av metrikker: Anskaffelse av Grafana lisenser er i gang.
+* Rekruttering til team "Forvaltning felleskompomenter" er i gang (2 stillinger).
+* Rekruttering til team Plattform er i gang (1 stilling).
+
+! Prognose på penger og ressurser
+
+* Finansieringskilde: Dette er en intern tjeneste som fordeles ut på de eksterne tjenestene i divisjon Helsepersonell.
+* Kostnadsbudsjett 2026: 22,3 MNOK
+* Hvordan ligger vi an hittil i år opp i mot prognoser og planlagte oppgaver?
+* Årsprognose (pr. september) 19,7 MNOK. Runrate 19,7 MNOK
+* Prognose ligger under budsjett, til tross for 2,0 mnok høyere plattformkostnader, som oppveies av lavere timekostnader.
+* Status ressursbehov/kapasitet?Ingen endringer er forventet for drift av det etablerte Kafka clusteret.
+
+
+
+<a href="https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ad6307c59006ac4e200e?experience=power-bi&bookmarkGuid=Bookmark0362f6869c5590a01680">Oversikt Plattform (Power BI)</a>
+

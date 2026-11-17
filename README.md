@@ -4,7 +4,7 @@ A TiddlyWiki simplification project for **Norsk Helsenett SF (NHN)**, specifical
 
 This repo contains a snapshot of that wiki plus the deliverable: two TiddlyWiki plugins (`forms` and `nhn`, plus a theme) that add simplified navigation, guided creation and editing, grouped summaries, Excel/CSV extracts, to-do lists for the monthly reviews and yearly OKRs, reversible archiving, diacritic-insensitive search, a board delivery report that downloads as a standalone HTML file, and a data-quality page that proposes bulk fixes and applies the ones NHN approve — all on top of the existing tag-based data model, without changing it. The client brief (see the PDF below) defines the requirements; the last three came after it — the search and the report at NHN's request, the data-quality page out of the work itself.
 
-The wiki content is internal NHN management data, mostly in Norwegian. Keep it in this repo; do not push it to external services.
+This repository is public. The wiki snapshot, mostly in Norwegian, is published here deliberately: NHN have confirmed it contains nothing private. Correspondence with NHN, such as emails and meeting notes, does not belong here. The docs record the decisions it leads to, not the correspondence itself.
 
 ## Building and running
 
@@ -57,7 +57,7 @@ There are two wiki folders because of a client/server split:
 
 | Path | Purpose |
 |---|---|
-| [NHN_TiddlyWiki.json](NHN_TiddlyWiki.json) | All ~2,652 tiddlers as one JSON array — the easiest form to query and analyse programmatically. |
+| [NHN_TiddlyWiki.json](NHN_TiddlyWiki.json) | All ~2,830 tiddlers as one JSON array — the easiest form to query and analyse programmatically. |
 | [wiki/tiddlers/](wiki/tiddlers/) | The same content as individual `.tid` files (the Node.js on-disk form). Filenames are ASCII-folded; the `title:` field keeps the real Norwegian characters. |
 | [DefaultTiddlers.json](DefaultTiddlers.json) | The wiki's default open tiddlers (`$:/DefaultTiddlers`). |
 
@@ -66,17 +66,19 @@ There are two wiki folders because of a client/server split:
 ```sh
 mkdir bare && echo '{}' > bare/tiddlywiki.info
 npx tiddlywiki bare --load NHN_TiddlyWiki.json --savewikifolder out 'filter=[all[tiddlers]!prefix[$:/]]'
-rsync -a --exclude Tjenesteeiere.tid out/tiddlers/ wiki/tiddlers/   # overlay; delete the dropped titles by hand
+cd out/tiddlers && rm Arkiv.tid Leveranserapport.tid Ny.tid Sammendrag.tid 'ToDo forretningsgjennomgang.tid' Tjenesteeiere.tid; cd -   # page copies, see below
+# then replace wiki/tiddlers/ with out/tiddlers/, carrying across the repo-only files listed below
 ```
 
-The filter keeps out the `$:/StoryList`-style tiddlers the bare wiki creates at boot. Four things in `wiki/tiddlers/` are **not** in the JSON export, or differ from it, and must survive the regeneration:
+The filter keeps out the `$:/StoryList`-style tiddlers the bare wiki creates at boot. Some things in `wiki/tiddlers/` are **not** in the JSON export and must survive the regeneration:
 
 - `DefaultTiddlers.json` — `$:/DefaultTiddlers`, which the export omits along with every other `$:/` tiddler.
-- `01 MAL Tjenestenavn - hovedtrekk og endringer januar 2026` — the review template. The repo carries the **reworded** template of September 2026; the live wiki still carries the old one, so a refresh overwrites it and the template tests fail. Restore it from git after the overlay.
 
-A wholesale replace loses them silently. Check the deletions in `git status` against the titles the JSON actually dropped before committing a refresh.
+A wholesale replace loses them silently. Before committing a refresh, map every file in `wiki/tiddlers/` to its title and check that each title missing from the new export is either one of these or one NHN actually dropped. Filenames are ASCII-folded, so compare titles, not filenames.
 
-One tiddler in the export is **left out** deliberately: `Tjenesteeiere`. NHN's wiki holds an ordinary tiddler of that name — a verbatim copy of the plugin's owners page as it was on 23 August 2026, saved on 31 August — which overrides the plugin's shadow wherever it is installed. In this repo it would pin tests and the build to that stale copy, so it is excluded; on the live wiki it should be deleted so the plugin's current page shows.
+The review template `01 MAL Tjenestenavn - hovedtrekk og endringer januar 2026` is taken from the export. Until the November 2026 snapshot the repo carried a reworded template ahead of the live wiki and restored it from git after each refresh. NHN have since adopted it and revised it further, so the live wiki's copy is now the newer one.
+
+Some tiddlers in the export are **left out** deliberately: ordinary tiddlers on NHN's wiki that share a title with one of the plugin's pages, and so override its shadow wherever it is installed. In this repo they would pin the tests and the build to a frozen copy. On the live wiki they should be deleted so the plugin's current page shows. The August 2026 export held one, `Tjenesteeiere` (a copy of the owners page saved on 31 August), which NHN have since deleted. The November 2026 export holds five: `Arkiv`, `Leveranserapport`, `Ny`, `Sammendrag` and `ToDo forretningsgjennomgang`. Each is identical to the plugin's current page, most likely saved by opening the page in the editor, but each will hide every later version. A refresh should check the export for any title that matches a plugin shadow.
 
 ### The plugins (the deliverable)
 

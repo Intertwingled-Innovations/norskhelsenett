@@ -1,0 +1,11 @@
+TjenesteID: 40034
+created: 20261004140927614
+modified: 20261004141201203
+revision: 0
+tags: Leveranse 2026 Reseptformidleren [[Bedre datakvalitet i rf]] September
+title: Sjekke rekvirentens rett til å rekvirere med refusjon i mottaket av M1
+type: text/vnd.tiddlywiki
+
+Vi avviser nå resepter med refusjon fra rekvirenter som ikke har rett til å forskrive med refusjon.
+
+Verdi av leveransen: Dette er en stor forbedring for apotek siden de nå slipper etterarbeid og potensielt tap i de tilfeller der rekvirenten ikke har rett til å forskrive på "trygdens regning".

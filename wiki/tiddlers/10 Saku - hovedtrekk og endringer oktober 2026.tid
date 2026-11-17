@@ -1,0 +1,27 @@
+TjenesteID: 30000299
+created: 20261027121025669
+modified: 20261112100242040
+period: 2026-10
+revision: 1
+tags: Styring [[Styring Intern tjeneste]] [[Divisjon Helsepersonell]] 2026 Oktober Saku [[Forretningsmessig endring:1]]
+title: 10 Saku - hovedtrekk og endringer oktober 2026
+type: text/vnd.tiddlywiki
+
+! Hovedtrekk og endringer
+Kun de mest nødvendige endringer er utført. Sikkerhetsoppdateringer og bugfix.
+
+''Forretningsmessig endring (1=ingen, 2=liten, 3=større) 1''
+
+Konsekvens av forretningsmessig endring:
+Ingen.
+
+! Prognose på penger og ressurser
+
+* SAKU er en intern støttetjeneste som finansieres av eksterne tjenester i Divisjon Helsepersonell
+* Påløpt kostnad pr. oktober 0,9 mnok
+* Prognose helår 2026 pr. oktober 1,3 mnok 
+* Ressursbruk er begrenset til maks 1350 timer fra mai til desember i 2026. Vi ser ut til å være innenfor denne rammen på dette tidspunkt.
+
+Link til økonomirapport i powerbi
+
+<a href="https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ad6307c59006ac4e200e?experience=power-bi&bookmarkGuid=08866679aca56c91f517">Oversikt Saku (Power BI)</a>

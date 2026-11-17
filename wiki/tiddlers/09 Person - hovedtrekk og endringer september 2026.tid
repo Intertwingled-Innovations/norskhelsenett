@@ -1,0 +1,39 @@
+TjenesteID: 30000086
+created: 20261012070624526
+modified: 20261112073126167
+revision: 1
+tags: [[Divisjon Helsepersonell]] [[Styring Ekstern tjeneste]] Person 2026 [[Forretningsmessig endring:2]] September
+title: 09 Person - hovedtrekk og endringer september 2026
+type: text/vnd.tiddlywiki
+
+
+
+! Hovedtrekk og endringer
+I henhold til plan.
+
+Avventer overgang til Viti i håp om at man får på plass automatisk failover, da helsesektoren er avhengig av dette. Vi har anbefalt at man skal ikke skal ha lokal kopi, og derfor er tilgjengelighet viktig. 
+
+*PREG ble deaktivert for alle bortsett fra en bruker den 09.02.26, og avtalen om oppdateringer med TietoEvry er sagt opp. Siste fakturering var i mai 2026.
+
+*Det jobbes aktivt med AIN og hvordan vise hvem som har opprettet de, og mulighet for redigering.
+*Vi har også begynt å jobbe med etterspurt kobling mellom AIN og PID
+*Prosjekt med Persontjenesten på tredje lokasjon (HelseVest) er i pilot fra juni, men kun med manuell failover.
+*Testet kjøretidssjekk i ET
+*Kjørt ET i Bergen med eksterne konsumenter
+*Har etablert produksjonsmiljøi slutten av mai, og vil pilotere dette i juni.
+
+
+''Forretningsmessig endring (1=ingen, 2=liten, 3=større) 2''
+
+Konsekvens av forretningsmessig endring:
+Mangler to ressurser der en er erstattet med innleid, og vi har prøvd internrekruttering av den andre. Det oppleves mindre robust, og mer uforutsigbart. Overgang til Viti er satt på vent i håp om at det blir orden på automatisk failover, noe Persontjenesten må ha for å møte kravene fra helsesektoren. 
+
+! Prognose på penger og ressurser
+* Finansieringskilde: Forskriftsfestet pasientjournal Grunndata Person. Ramme 2026 23,7 MNOK
+* Ligger på plan i henhold til oppgaver og ressurser.
+* Årsprognose (pr. september) 21,3 MNOK, Runrate 12 mnd (pr. september) 20,8 MNOK. Forventet avvik, som vil jevne seg ut. 
+* Mangler to rerssurser der en er erstattet med innleid, og vi skal i gang med rekruttering av den andre.
+
+<a href="https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=Bookmark0eb3b30158bdab9401a7">Oversikt Person (Power BI)</a>
+
+

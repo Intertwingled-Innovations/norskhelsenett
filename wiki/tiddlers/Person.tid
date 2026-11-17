@@ -1,7 +1,9 @@
-TjenesteID: 40030
+TjenesteID: 30000086
 created: 20240128165322248
-modified: 20260915113940587
-revision: 0
+modified: 20261112073102959
+powerbi: https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=Bookmark0eb3b30158bdab9401a7
+powerbi-tekst: Oversikt Person (Power BI)
+revision: 1
 tags: [[Divisjon Helsepersonell]] [[Domene Samhandlingsplattform]] 2026 [[Ekstern tjeneste]]
 title: Person
 tjenesteeier: Hanne Mari Kjærem Hindklev

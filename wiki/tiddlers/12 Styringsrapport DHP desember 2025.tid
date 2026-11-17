@@ -1,5 +1,5 @@
 created: 20260107110107391
-modified: 20260121150506934
+modified: 20261029081611129
 revision: 0
 tags: [[Divisjon Helsepersonell]] Styring [[Oppsummering styring]] 2025 Desember
 title: 12 Styringsrapport DHP desember 2025
@@ -110,17 +110,35 @@ Vedlagt en oversikt over tiltakene:
 
 
 
-! Oppfølging pr. Tiltak
+! Oppfølging Eksterne tjenester
 
-<<list-links filter:"[tag[Styring Tiltak]tag[Desember]tag[2025]]">>
+!!!Satsing for fart finansiert av NHN
+
+<<list-links filter:"[tag[Styring Satsing for fart]tag[Desember]tag[2025]]">>
+
+
+
+!!! Oppgaver finansiert av HOD
+
+<<list-links filter:"[tag[Styring Oppgaver fra HOD]tag[Desember]tag[2025]]">>
+
+
+!!! Eksterne tjenester finansiert over forskrift og tjenestepris
+<<list-links filter:"[tag[Styring Ekstern tjeneste]tag[Desember]tag[2025]]">>
+
+
+
+
+!!! Relaterte tjenester finansiert over forskrift
+
+<<list-links filter:"[tag[Styring Relatert tjeneste]tag[Desember]tag[2025]]">>
+
 
 ! Oppfølging pr. Intern tjeneste
 
 <<list-links filter:"[tag[Styring Intern tjeneste]tag[Desember]tag[2025]]">>
 
-! Oppfølging pr. Ekstern tjeneste
 
-<<list-links filter:"[tag[Styring Ekstern tjeneste]tag[Desember]tag[2025]]">>
 
 
 

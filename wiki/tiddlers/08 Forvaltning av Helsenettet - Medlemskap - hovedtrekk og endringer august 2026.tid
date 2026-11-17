@@ -1,8 +1,8 @@
 TjenesteID: 40173
 created: 20260826101829712
-modified: 20260826103839861
+modified: 20261029150506302
 revision: 0
-tags: [[Divisjon Helsepersonell]] [[Styring Ekstern tjeneste]] 2026 [[Forvaltning av Helsenettet - Medlemskap i 2026]] [[Forretningsmessig endring:2]] August
+tags: [[Divisjon Helsepersonell]] [[Styring Ekstern tjeneste]] 2026 [[Forvaltning av Helsenettet - Medlemskap]] [[Forretningsmessig endring:2]] August
 title: 08 Forvaltning av Helsenettet - Medlemskap - hovedtrekk og endringer august 2026
 type: text/vnd.tiddlywiki
 
@@ -16,7 +16,7 @@ type: text/vnd.tiddlywiki
 ''Forretningsmessig endring 2''  //(1=ingen, 2=liten, 3=større)//
 
 !Leveranser denne måned: 
-<<list-links filter:"[tag[Leveranse]tag[August]tag[2026]tag[Forvaltning av Helsenettet - Medlemskap i 2026]]">>
+<<list-links filter:"[tag[Leveranse]tag[August]tag[2026]tag[Forvaltning av Helsenettet - Medlemskap]]">>
 
 ! Prognose på penger og ressurser
 *Finansiering via medlemsinntekt. 

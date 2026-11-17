@@ -1,0 +1,56 @@
+TjenesteID: 30000143
+created: 20261104122234736
+modified: 20261112074650647
+period: 2026-10
+revision: 6
+tags: Styring [[Styring Ekstern tjeneste]] [[Divisjon Helsepersonell]] 2026 Oktober [[SFM drift og forvaltning]] [[Forretningsmessig endring:1]]
+title: 10 SFM drift og forvaltning - hovedtrekk og endringer oktober 2026
+type: text/vnd.tiddlywiki
+
+! Hovedtrekk og endringer
+
+*Status leveranser: Utviklingen av funksjonalitet i 2026 fortsatt i rute. Vi utfører mange gode legebesøk for å se og lære hvordan produktet brukes.
+*Status leveranser: De første store refactoringsoppavene er nå i produksjon. Noen barnesykdommer må ryddes av veien
+
+''Forretningsmessig endring (1=ingen, 2=liten, 3=større) 1''
+
+Konsekvens av forretningsmessig endring: Ingen
+
+! IKKE OPPDATERT, MANGLER TALL
+
+! Leveranser
+
+<<list-links filter:"[tag[Leveranse]tag[Oktober]tag[2026]tag[SFM drift og forvaltning]]">>
+
+! Prognose på penger og ressurser (runrate 12mnd)
+
+Inntekt:
+
+* Finansieres over forskriftsfestede midler
+* Inntektsramme for SFM på 64,4mnok i 2026.
+* Budsjett 61,2 mnok. 
+* Runrate helår basert på regnskap pr. september 57,0 mnok.  
+* Prognose helår på 57,1 mnok. (Forrige prognose helår på 60,2 mnok.) 
+* Prognose for året er under finansieringsrammen. Runraten 57,7 mnok er lavere og skyldes at vi i prognosen har tatt inn økte plattformkostnader som ikke reflekteres i runrate basert på regnskap for første kvartal.
+
+Kommentarer:
+
+* Vi har fått 1,8mnok i ekstra kostnad for autonome regioner
+* I forhold til planlagte oppgaver er vi på track og timeforbruket er som forventet
+
+! Prognose på penger og ressurser
+
+* Finansieringskilde:
+* Ramme for året (disponible midler):
+* Budsjett for året:
+* Årsprognose:
+* Run rate for året: (forklar eventuelle avvik fra årsprognose)
+* Redegjør for status opp mot prognoser og økonomiske rammer for de oppgavene vi skal levere.
+* Status ressursbehov/kapasitet:
+* Andre opplysninger som bør nevnes:
+
+
+
+Link til økonomirapport i powerbi
+
+<a href="https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=Bookmark653d46c1659b4733c1ea">Oversikt SFM drift og forvaltning (Power BI)</a>

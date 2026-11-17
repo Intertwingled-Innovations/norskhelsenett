@@ -1,0 +1,35 @@
+TjenesteID: 30000088
+created: 20261111193409347
+modified: 20261112100654994
+period: 2026-10
+revision: 6
+tags: Styring [[Styring Intern tjeneste]] [[Divisjon Helsepersonell]] 2026 Oktober Selvbetjening [[Forretningsmessig endring:1]]
+title: 10 Selvbetjening - hovedtrekk og endringer oktober 2026
+type: text/vnd.tiddlywiki
+
+! Hovedtrekk og endringer
+Fokus for Selvbetjening er fortsatt å understøtte riktig medlemsmasse og riktige tjenestebestillinger. Dette gjøres ved å synliggjøre riktige bestillinger og mangler for leverandørerne slik at de kan tilpasse sine løsninger og sin kundehåndtering for å avhjelpe nødvendige endringer hos helsevirksomheter og i tjenester. Samtidig strømlinjeformes overgangen fra test til produksjon for leverandører, for å bidra til bedre kvalitet i HelseID-implementasjonen. 
+
+''Forretningsmessig endring 1''
+
+Konsekvens av forretningsmessig endring:
+Leverandører kan lettere tilpasse sine løsninger til riktig medlemsmasse og riktige tjenestebestillinger, samt bedre HelseID-kode.
+
+
+
+! Prognose på penger og ressurser
+
+* Finansieringskilde: Intern tjeneste som fordeles ut på de eksterne tjenestene i divisjon Helsepersonell.
+* Ramme for året (disponible midler): 7,6
+* Budsjett for året: 9.9 (Avklart OK)
+* Årsprognose: 10.7
+* Run rate for året: 10.5 
+* Redegjør for status opp mot prognoser og økonomiske rammer for de oppgavene vi skal levere.
+* Status ressursbehov/kapasitet:  Kapasiteten er nå i tråd med behovet.
+* Andre opplysninger som bør nevnes: Nei
+
+
+
+Link til økonomirapport i powerbi
+
+<a href="https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ad6307c59006ac4e200e?experience=power-bi&bookmarkGuid=Bookmarkf3bd903679d4d6441979">Selvbetjening</a>

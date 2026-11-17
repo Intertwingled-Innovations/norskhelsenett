@@ -1,0 +1,17 @@
+TjenesteID: 40044
+created: 20261105081604285
+modified: 20261105082009718
+period: 2027-10
+revision: 4
+tags: Leveranse Oktober [[Sentral forskrivningsmodul]] [[Implementere endringer basert på erfaringer fra bruk av SFM i alle segmenter]] [[Divisjon Helsepersonell]] 2026
+title: Bruker får kun varsel i oppgavelisten i EPJ hvis søknad DMP er avslått
+type: text/vnd.tiddlywiki
+
+Mål: Implementere forbedringer i arkitektur, implementasjon og deployment - kode, prosesser og ansvar.
+
+Levert: 
+Bruker får kun varsel i oppgavelisten i EPJ hvis søknad DMP er avslått
+
+Effekt:
+
+Effekten av dette er bedre fokus på viktige varsler og at helsepersonell kan spare tid

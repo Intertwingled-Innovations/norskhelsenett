@@ -1,0 +1,31 @@
+TjenesteID: 30000171
+created: 20261111180713636
+modified: 20261112093953366
+period: 2026-10
+revision: 5
+tags: Styring [[Styring Relatert tjeneste]] [[Divisjon Helsepersonell]] 2026 Oktober [[Personvern og tilgangsstyring]] [[Forretningsmessig endring:2]]
+title: 10 Personvern og tilgangsstyring - hovedtrekk og endringer oktober 2026
+type: text/vnd.tiddlywiki
+
+! Hovedtrekk og endringer
+Tjenesten er i ferd med å gå over til Vitistack. Dette er en forutsetning for å kunne gjøre tjenesten georedundant. Både jobben med Vitistack og jobben med å gjøre tjenesten georedundant vil forsinke leveranse av funksjonalitet til PPS.
+
+Konsekvens av forretningsmessig endring: Leveranser i PPS forventes å bli forsinket pga fokus på redundans og robustifisering av tjenesten. Samtidig justeres funksjonaliteten som leveres basert på manglende unik ID på svarrapporter for prøvesvar. Dette kan være uheldig i samhandlingen med spesielt HF som har forventning til leveranser. 
+
+
+! Prognose på penger og ressurser
+
+* Finansieringskilde: Er en relatert tjeneste som finansieres med forskriftsfestede midler hentet fra alle nasjonale e-helseløsninger innad i divisjon Helsepersonell.
+* Ramme for året (disponible midler): 12,7
+* Budsjett for året: 12,2
+* Årsprognose: 14,2
+* Run rate for året: 13,7 som er noe lavere enn prognose pga en periode pappaperm. 
+* Redegjør for status opp mot prognoser og økonomiske rammer for de oppgavene vi skal levere.
+* Status ressursbehov/kapasitet: Kapasiteten i teamet er i henhold til behovene.
+* Andre opplysninger som bør nevnes: Nei
+
+
+
+Link til økonomirapport i powerbi
+
+<a href="https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=4e06f3b954e84879b54f">Oversikt Personvern og tilgangsstyring</a>

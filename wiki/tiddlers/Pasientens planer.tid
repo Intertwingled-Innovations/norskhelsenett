@@ -1,7 +1,9 @@
-TjenesteID: 40055
+TjenesteID: 30000166
 created: 20260604112655339
-modified: 20260917104434601
-revision: 0
+modified: 20261111113933393
+powerbi: https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=b7bf84ea4db72ae3f8f4
+powerbi-tekst: Oversikt Pasientens planer (Power BI)
+revision: 1
 tags: 2026 [[Divisjon Helsepersonell]] [[Satsing for fart]] [[Ekstern tjeneste]]
 title: Pasientens planer
 tjenesteeier: Sigurd Ringbakken

@@ -1,0 +1,33 @@
+TjenesteID: 30000127
+created: 20261011184203895
+modified: 20261112074917838
+revision: 1
+tags: [[Velferdsteknologisk knutepunkt]] [[Divisjon Helsepersonell]] [[Styring Ekstern tjeneste]] 2026 [[Forretningsmessig endring:1]] September
+title: 09 Velferdsteknologisk knutepunkt - hovedtrekk og endringer september 2026
+type: text/vnd.tiddlywiki
+
+
+
+! Hovedtrekk og endringer
+
+*Arbeidet med å skrive om VKP til frittstående informasjonstjenester pågår.
+*3 utviklere (team KOMSAT) jobber full tid med dette arbeidet, fullt fokus på PIT (Pasientinformasjonstjenesten)
+* Designes for Autonome Regioner (H2 2026)
+* Journalføringstjeneste i produksjon for Bodø kommune
+* Flere kommuner implementerer Aidn i løpet av 2026
+*Team VKP server eksisterende VKP-kommuner, og bistår i arbeid med reverse-proxy løsning for å slippe endringer på VFT/DHO systemsiden samtidig med EPJ-siden.
+
+''Forretningsmessig endring (1=ingen, 2=liten, 3=større) 1''
+
+Konsekvens av forretningsmessig endring:
+
+! Prognose på penger og ressurser
+* Finansiering: Medlemsinntekt, ramme 2026 28,4 MNOK.
+* Budsjett 28,0 mnok.
+* Stø kurs på oppgaver og kostbase for 2026, liten nedgang mot budsjett i prognose til 27 MNOK pr. september.
+* Prognose kost (pr. sept) 25,6 MNOK, Runrate kost 12 mnd (pr. september) 24,3 MNOK. 
+
+
+<a href="https://app.powerbi.com/groups/0d04e379-dd22-4155-979b-3348f02f6b16/reports/de501646-c0e9-48e7-916b-ff043719dc2e/ReportSection3a0b83bb708988e3d152?experience=power-bi&bookmarkGuid=Bookmarkfeea3d895ff89eaee682">Oversikt VKP (Power BI)</a>
+
+
