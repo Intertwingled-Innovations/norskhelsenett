@@ -5,7 +5,7 @@ caption: Forretningsgjennomgang
 
 {
 	"caption": "Forretningsgjennomgang",
-	"description": "Månedlig gjennomgang av hovedtrekk og endringer for én tjeneste. Forretningsmessig endring er valgfri: de fleste eksisterende gjennomgangene mangler taggen, og et påkrevd felt som dataene selv bryter ville blokkert redigering av dem.",
+	"description": "Månedlig gjennomgang av hovedtrekk og endringer for én tjeneste. Forretningsmessig endring må velges når en ny gjennomgang opprettes. Ved redigering er den valgfri, siden eldre gjennomganger kan mangle taggen.",
 	"inputs": [
 		{
 			"name": "service",
@@ -36,6 +36,7 @@ caption: Forretningsgjennomgang
 			"label": "Forretningsmessig endring",
 			"type": "select",
 			"options": "[[1]] [[2]] [[3]]",
+			"required": "create",
 			"from": "[<forms-target>tags[]prefix[Forretningsmessig endring:]removeprefix[Forretningsmessig endring:]first[]]",
 			"hint": "1 = ingen, 2 = liten, 3 = større"
 		}

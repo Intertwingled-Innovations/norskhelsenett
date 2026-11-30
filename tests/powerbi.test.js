@@ -38,7 +38,7 @@ function createReview(wiki, service, year, month, ord) {
 	var state = "$:/state/test/powerbi/form",
 		title = ord + " " + service + " - hovedtrekk og endringer " + month.toLowerCase() + " " + year;
 	wiki.addTiddler({title: state, type: "application/json",
-		text: JSON.stringify({service: service, year: year, month: month})});
+		text: JSON.stringify({service: service, year: year, month: month, severity: "1"})});
 	wiki.invokeActions('<$transclude $variable="forms-create-actions" def=<<d>> state=<<s>>/>',
 		{d: REVIEW, s: state});
 	assert.ok(wiki.exists(title), "the review was not created: " + title);

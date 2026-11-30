@@ -5,7 +5,7 @@ caption: Leveranse
 
 {
 	"caption": "Leveranse",
-	"description": "En leveranse i en sprint, knyttet til en målsetting og en tjeneste.",
+	"description": "En leveranse knyttes til én overordnet: en tjeneste, et resultat, en målsetting eller en divisjon. Velg det nærmeste nivået som passer; tjenesten finnes ut fra det.",
 	"inputs": [
 		{
 			"name": "title",
@@ -16,18 +16,12 @@ caption: Leveranse
 			"from": "[<forms-target>]"
 		},
 		{
-			"name": "objective",
-			"label": "Målsetting",
+			"name": "parent",
+			"label": "Overordnet",
 			"type": "select",
-			"options": "[function[nhn-objectives]sort[title]]",
-			"from": "[<forms-target>tags[]] :filter[tag[Målsetting]] +[first[]]"
-		},
-		{
-			"name": "service",
-			"label": "Tjeneste",
-			"type": "select",
-			"options": "[function[nhn-services]sort[title]]",
-			"from": "[<forms-target>] :map:flat[function[nhn-servicename]] +[first[]]"
+			"options": "[function[nhn-form-parent-options]]",
+			"group": "nhn-parent-group",
+			"from": "[<forms-target>] :map:flat[function[nhn-delivery-parent]] +[!is[blank]first[]]"
 		},
 		{
 			"name": "year",
@@ -47,7 +41,7 @@ caption: Leveranse
 		}
 	],
 	"title": "$:/plugins/intertwingled-innovations/nhn/forms/title-plain",
-	"tags": "[[Leveranse]] [<forms-state>getindex[year]] [<forms-state>getindex[month]] [<forms-state>getindex[service]] [<forms-state>getindex[objective]] [function[nhn-form-division]]",
+	"tags": "[[Leveranse]] [<forms-state>getindex[year]] [<forms-state>getindex[month]] [function[nhn-form-parent]] [function[nhn-form-parent-division]]",
 	"fields": [
 		{
 			"name": "type",
@@ -55,11 +49,19 @@ caption: Leveranse
 		},
 		{
 			"name": "TjenesteID",
-			"filter": "[function[nhn-form-serviceid]]"
+			"filter": "[function[nhn-form-parent-serviceid]]"
 		},
 		{
 			"name": "period",
 			"filter": "[function[nhn-form-period]]"
+		}
+	],
+	"derived": [
+		{
+			"name": "service",
+			"label": "Tjeneste",
+			"type": "tag",
+			"filter": "[function[nhn-form-parent-service]]"
 		}
 	]
 }

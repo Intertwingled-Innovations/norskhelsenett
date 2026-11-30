@@ -13,6 +13,16 @@ tags: $:/tags/Global
 \function nhn-form-severity-tag() [<forms-state>getindex[severity]!is[blank]addprefix[Forretningsmessig endring:]]
 \function nhn-form-month-ord() [<forms-state>getindex[month]lowercase[]] :map[[$:/plugins/intertwingled-innovations/nhn/months]getindex<currentTiddler>]
 \function nhn-form-period() [<forms-state>getindex[year]!is[blank]] [function[nhn-form-month-ord]] +[join[-]]
+\function nhn-form-parent() [<forms-state>getindex[parent]]
+\function nhn-form-parent-service() [function[nhn-form-parent]!is[blank]] :map:flat[function[nhn-parent-services]] +[!is[blank]first[]]
+\function nhn-form-parent-if-division() [function[nhn-form-parent]] :filter[tag[Divisjon]!tag[Domene]]
+\function nhn-form-parent-division() [function[nhn-form-parent-service]] :map:flat[function[nhn-division]] +[!is[blank]first[]] :else[function[nhn-form-parent-if-division]]
+\function nhn-form-parent-serviceid() [function[nhn-form-parent-service]get[TjenesteID]]
+\function nhn-form-parent-services() [function[nhn-services]sort[title]]
+\function nhn-form-parent-results() [function[nhn-results]] :filter[function[nhn-in-year-scope]] +[sort[title]]
+\function nhn-form-parent-objectives() [function[nhn-objectives]] :filter[function[nhn-in-year-scope]] +[sort[title]]
+\function nhn-form-parent-divisions() [[Divisjon]tagging[]] :filter[tag[Divisjon]!tag[Domene]] +[sort[title]]
+\function nhn-form-parent-options() [function[nhn-form-parent-services]] [function[nhn-form-parent-results]] [function[nhn-form-parent-objectives]] [function[nhn-form-parent-divisions]] [function[nhn-form-parent]!is[blank]] +[unique[]]
 \function nhn-form-years() [all[tiddlers]tags[]regexp[^\d{4}$]] [<nhn-year-now>!is[blank]] +[unique[]sort[]]
 \function nhn-form-months() [enlist<nhn-month-keys>] :map[[$:/plugins/intertwingled-innovations/nhn/month-names]getindex<currentTiddler>]
 
@@ -31,5 +41,11 @@ The rest:
 * `nhn-form-review-body` — the text a new review starts with: the template followed by the service's Power BI link, via `nhn-review-seed` in [[$:/plugins/intertwingled-innovations/nhn/powerbi]].
 * `nhn-form-severity-tag` — turns a severity of 1–3 into the `Forretningsmessig endring:N` tag.
 * `nhn-form-period` — the `period` stamp (design decision D3): `2026-03` when a month was chosen, `2026` when only a year was. One function serves both the monthly and the yearly forms.
+The Leveranse form asks for one parent, at whatever level fits, and the shared delivery rule ([[$:/plugins/intertwingled-innovations/nhn/delivery-service]]) climbs from it:
+
+* `nhn-form-parent-options` — what the parent picker offers, in the chain's order: every service, then the results and objectives of the period chosen in the sidebar, then the divisions. The parent already chosen is always included, so an older delivery whose parent lies outside the period still shows it. The picker groups them under `nhn-parent-group`.
+* `nhn-form-parent-service` — the service the chosen parent leads to, shown on the form before anything is created. A division leads to none.
+* `nhn-form-parent-division` / `nhn-form-parent-serviceid` — the division tag and `TjenesteID` stamped on the delivery: those of the service the parent leads to, or the division itself when that is the parent.
+
 * `nhn-form-years` — every year already in use as a tag, plus the current year. The current year comes from `nhn-year-now`, which the page hosting the form supplies (filters cannot read the clock); without it the list is simply the years in use.
 * `nhn-form-months` — the twelve months in calendar order, in canonical casing.

@@ -117,7 +117,7 @@ h.test("a review that is still the template counts as unwritten", function() {
 		state = "$:/state/test/todo/review",
 		made = "07 Autentisering og autorisasjon - hovedtrekk og endringer juli 2026";
 	w.addTiddler({title: state, type: "application/json", text: JSON.stringify({
-		service: "Autentisering og autorisasjon", year: "2026", month: "Juli"})});
+		service: "Autentisering og autorisasjon", year: "2026", month: "Juli", severity: "1"})});
 	w.invokeActions('<$transclude $variable="forms-create-actions" def=<<d>> state=<<s>>/>',
 		{d: NHN + "/forms/review", s: state});
 	try {

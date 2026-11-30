@@ -26,7 +26,7 @@ tags: $:/tags/Global
 \end
 
 \procedure forms-save-actions(def,state)
-<$let forms-def=<<def>> forms-def-json={{{ [<def>get[text]] }}}
+<$let forms-def=<<def>> forms-def-json={{{ [<def>get[text]] }}} forms-editing="yes"
 	target={{{ [<state>get[forms-target]] }}}
 	origstate={{{ [function[forms-edit-original],<state>] }}}
 	stamp=<<now "[UTC]YYYY0MM0DD0hh0mm0ss0XXX">>>
@@ -65,7 +65,7 @@ tags: $:/tags/Global
 \end
 
 \procedure forms-edit(def,state)
-<$let forms-def=<<def>> forms-state=<<state>> forms-def-json={{{ [<def>get[text]] }}}
+<$let forms-def=<<def>> forms-state=<<state>> forms-def-json={{{ [<def>get[text]] }}} forms-editing="yes"
 	target={{{ [<state>get[forms-target]] }}}>
 <div class="forms-form forms-form-edit">
 <$list filter="[<forms-def-json>jsonindexes[inputs]]" variable="ii"><$transclude $variable="forms-field" index=<<ii>>/></$list>

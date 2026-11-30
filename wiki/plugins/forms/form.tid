@@ -4,7 +4,11 @@ tags: $:/tags/Global
 \whitespace trim
 
 \function forms-input-names() [<forms-def-json>jsonindexes[inputs]] :map[<forms-def-json>jsonget[inputs],<currentTiddler>,[name]]
-\function forms-required-names() [<forms-def-json>jsonindexes[inputs]] :filter[<forms-def-json>jsonget[inputs],<currentTiddler>,[required]match[yes]] :map[<forms-def-json>jsonget[inputs],<currentTiddler>,[name]]
+\function forms-required-always(index) [<forms-def-json>jsonget[inputs],<index>,[required]match[yes]]
+\function forms-is-editing() [<forms-editing>match[yes]]
+\function forms-required-creating(index) [<forms-def-json>jsonget[inputs],<index>,[required]match[create]] :filter[function[forms-is-editing]count[]match[0]]
+\function forms-input-required(index) [function[forms-required-always],<index>] :else[function[forms-required-creating],<index>]
+\function forms-required-names() [<forms-def-json>jsonindexes[inputs]] :filter[function[forms-input-required],<currentTiddler>] :map[<forms-def-json>jsonget[inputs],<currentTiddler>,[name]]
 \function forms-filled-names() [function[forms-required-names]] :filter[<forms-state>getindex<currentTiddler>!is[blank]]
 \function forms-missing-names() [function[forms-required-names]] -[function[forms-filled-names]]
 \function forms-derived-value(index) [<forms-def-json>jsonget[derived],<index>,[filter]] :map:flat[subfilter<currentTiddler>] +[!is[blank]]
@@ -41,13 +45,22 @@ tags: $:/tags/Global
 	type={{{ [<forms-def-json>jsonget[inputs],<index>,[type]] }}}
 	options={{{ [<forms-def-json>jsonget[inputs],<index>,[options]] }}}
 	hint={{{ [<forms-def-json>jsonget[inputs],<index>,[hint]] }}}
-	required={{{ [<forms-def-json>jsonget[inputs],<index>,[required]] }}}>
+	group={{{ [<forms-def-json>jsonget[inputs],<index>,[group]] }}}
+	required={{{ [function[forms-input-required],<index>] }}}>
 <div class="forms-field">
-<label class="forms-field-label"><$text text=<<label>>/><% if [<required>match[yes]] %><span class="forms-field-required">&#42;</span><% endif %></label>
+<label class="forms-field-label"><$text text=<<label>>/><% if [<required>!is[blank]] %><span class="forms-field-required">&#42;</span><% endif %></label>
 <% if [<type>match[select]] %>
 <$select tiddler=<<forms-state>> index=<<name>> class="forms-field-input">
 <option value=""></option>
+<% if [<group>!is[blank]] %>
+<$list filter="[subfilter<options>] :map[function<group>] +[unique[]]" variable="optgroup">
+<optgroup label=<<optgroup>>>
+<$list filter="[subfilter<options>] :filter[function<group>match<optgroup>]" variable="opt"><option><$text text=<<opt>>/></option></$list>
+</optgroup>
+</$list>
+<% else %>
 <$list filter=<<options>> variable="opt"><option><$text text=<<opt>>/></option></$list>
+<% endif %>
 </$select>
 <% elseif [<type>match[textarea]] %>
 <$edit-text tiddler=<<forms-state>> index=<<name>> class="forms-field-input forms-field-textarea" placeholder=<<hint>>/>
@@ -135,8 +148,9 @@ Values are held as //indexes// rather than fields so that an input may be called
               "label": "…",
               "type": "text | textarea | number | select",
               "options": "<filter>",   // select only
+              "group": "<function>",   // select only, optional: see below
               "hint": "…",             // placeholder
-              "required": "yes"}],
+              "required": "yes | create"}],   // "create": required to create, optional to edit
   "title": "<tiddler>",          // wikitext template rendered to produce the title
   "tags": "<filter>",            // produces the tag list
   "fields": [{"name": "…", "filter": "<filter>"}],
@@ -154,13 +168,17 @@ The title template, the tags filter and the field filters are all evaluated with
 
 !! What it guarantees
 
-* **Required inputs** are marked, and creation is blocked until they are filled.
+* **Required inputs** are marked, and creation is blocked until they are filled. `"required": "yes"` holds when editing too, so a structured save is blocked until the input is filled. `"required": "create"` holds only when creating: it is for an input that every new tiddler must have, where existing tiddlers that predate the rule would otherwise become impossible to edit until someone filled it in. The edit procedures bind `forms-editing` to `yes`, which is how the engine tells the two apart.
 * **A derived value is shown, not asked for.** Some of what a new tiddler carries follows from what was picked — a tag settled by the chosen parent, say. Listing it under `derived` puts it on the form where the user can see it before committing. A derived value marked `required` blocks creation while its filter produces nothing, and the form shows its `hint` in place of the button: a tiddler quietly created //without// the tag every selector looks for would not be wrong so much as invisible.
 * **The title is shown before you commit**, computed by the same template that will be used.
 * **An existing title is never overwritten and never silently renamed.** `$action-createtiddler` would quietly create "X 1"; this refuses and offers to open the existing tiddler instead, because a duplicate monthly review is worse than a rejected click.
 * Creation stamps `created` and `modified`, and clears the form.
 
 The inputs are rendered //outside// the `$wikify` that computes the preview. A `$wikify` re-renders its children whenever its text changes, and the title is usually built from what was typed, so an input placed inside it was destroyed and rebuilt on every keystroke and the caret jumped out of the field. The markup is the same either way; the tests in `forms.test.js` compare widget identity across a refresh.
+
+!! Grouped options
+
+A select with a long, mixed list of options can name a `group` function. The function is called once per option, with the option as `currentTiddler`, and returns the heading the option belongs under. The options are then shown in an `<optgroup>` per heading, in the order the headings first appear in the options, and within each heading in the order the options filter gives. Put the options in the order you want the headings in.
 
 !! Labels
 

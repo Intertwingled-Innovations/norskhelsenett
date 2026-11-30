@@ -245,6 +245,29 @@ h.test("nothing is created while a required input is missing", function() {
 		"a review was created despite a missing required input");
 });
 
+/*
+Business change (Forretningsmessig endring) is required to create a review, and
+optional to edit one: most reviews written before the rule carry no level, and
+a required input they all fail would make every one of them uneditable.
+*/
+h.test("a review is not created without a business change level", function() {
+	var w = h.fixtureWiki(),
+		p = freePeriod(w, "Autentisering og autorisasjon", "2026");
+	create(w, REVIEW, {service: "Autentisering og autorisasjon", year: p.year, month: p.month});
+	try {
+		assert.ok(!w.exists(p.title), "a review was created with no business change level");
+	} finally {
+		discard(w, p.title);
+	}
+});
+
+h.test("the create form marks business change as required", function() {
+	var w = h.fixtureWiki(),
+		html = w.render('<$transclude $variable="forms-form" def=<<d>> state="$:/state/test/form/marking"/>', {d: REVIEW});
+	assert.ok(/Forretningsmessig endring<span class="forms-field-required">/.test(html),
+		"the business change label carries no required marker on the create form");
+});
+
 h.test("the period stamp records the period the tiddler is for", function() {
 	var w = h.fixtureWiki(),
 		p = freePeriod(w, "Autentisering og autorisasjon", "2026"),
@@ -282,15 +305,74 @@ h.test("a free-text form takes its title from the input", function() {
 h.test("a created delivery lands in the summaries under its service", function() {
 	var w = h.fixtureWiki(),
 		made = "Testleveranse fra skjemaet";
-	create(w, NHN + "/forms/leveranse", {title: made, service: "Autentisering og autorisasjon",
+	create(w, NHN + "/forms/leveranse", {title: made, parent: "Autentisering og autorisasjon",
 		year: "2026", month: "Februar"});
 	try {
 		assert.ok(w.filter("[function[nhn-deliveries]]").indexOf(made) !== -1,
 			"the new delivery is not in nhn-deliveries");
-		assert.deepEqual(w.project("nhn-service-group", made), ["Autentisering og autorisasjon"]);
+		assert.deepEqual(w.project("nhn-delivery-group", made), ["Autentisering og autorisasjon"]);
 		assert.deepEqual(w.project("nhn-month", made), ["Februar"]);
 	} finally {
 		discard(w, made);
+	}
+});
+
+/*
+The Leveranse form asks for one parent at any level. The delivery is tagged with
+that parent only, and carries the division and TjenesteID of the service the
+parent leads to, so the shared rule and every older selector agree on it.
+*/
+h.test("a delivery created under a result is tagged with the result and lands under its service", function() {
+	var w = h.fixtureWiki(),
+		made = "Testleveranse under et resultat";
+	create(w, NHN + "/forms/leveranse", {title: made, parent: "Test Gruppetest Resultat B",
+		year: "2026", month: "Februar"});
+	try {
+		var tags = tagsOf(w, made);
+		assert.ok(tags.indexOf("Test Gruppetest Resultat B") !== -1, "the parent tag is missing");
+		assert.ok(tags.indexOf("Test Tjeneste Uten Eier") === -1,
+			"the service was tagged as well as the result, giving the delivery two parents");
+		assert.ok(tags.indexOf("Test Divisjon") !== -1, "the division of the parent's service was not stamped");
+		assert.equal(w.$tw.wiki.getTiddler(made).fields.TjenesteID, "99002");
+		assert.deepEqual(w.project("nhn-delivery-place", made), ["Test Tjeneste Uten Eier"]);
+	} finally {
+		discard(w, made);
+	}
+});
+
+h.test("a delivery created under a division has no service", function() {
+	var w = h.fixtureWiki(),
+		made = "Testleveranse under en divisjon";
+	create(w, NHN + "/forms/leveranse", {title: made, parent: "Test Divisjon", year: "2026", month: "Februar"});
+	try {
+		assert.deepEqual(w.project("nhn-delivery-place", made), ["Test Divisjon"]);
+		assert.ok(!w.$tw.wiki.getTiddler(made).fields.TjenesteID, "a division-level delivery got a TjenesteID");
+	} finally {
+		discard(w, made);
+	}
+});
+
+h.test("the parent picker groups its options by level, in the chain's order", function() {
+	var w = h.fixtureWiki(),
+		html = w.render('<$transclude $variable="forms-form" def=<<d>> state="$:/state/test/form/picker"/>',
+			{d: NHN + "/forms/leveranse"}),
+		groups = (html.match(/<optgroup label="([^"]*)"/g) || []).map(function(m) { return m.slice(17, -1); });
+	assert.deepEqual(groups, ["Tjeneste", "Resultat", "Målsetting", "Divisjon"]);
+	assert.ok(/<optgroup label="Divisjon">[^]*<option>Test Divisjon<\/option>/.test(html),
+		"the fixture division is not offered under Divisjon");
+});
+
+h.test("the form shows the service a parent leads to before anything is created", function() {
+	var w = h.fixtureWiki(),
+		state = "$:/state/test/form/derived-service";
+	w.addTiddler({title: state, type: "application/json",
+		text: JSON.stringify({title: "Ikke opprettet", parent: "Test Gruppetest Målsetting A"})});
+	try {
+		var html = w.render('<$transclude $variable="forms-form" def=<<d>> state=<<s>>/>',
+			{d: NHN + "/forms/leveranse", s: state});
+		assert.ok(html.indexOf("Test Tjeneste Med Eier") !== -1, "the derived service is not shown");
+	} finally {
+		w.$tw.wiki.deleteTiddler(state);
 	}
 });
 
@@ -431,6 +513,30 @@ h.test("a no-op save normalises a drifted tag instead of duplicating it", functi
 	}
 });
 
+h.test("an older review with no business change level can still be edited", function() {
+	var w = h.fixtureWiki(),
+		target = "11 Autentisering og autorisasjon - hovedtrekk og endringer november 2026";
+	assert.ok(!w.exists(target), "the snapshot already has this review, pick another month");
+	// A drifted month tag, so the save leaves a visible trace when it runs
+	w.addTiddler({title: target,
+		tags: "2026 november [[Styring Ekstern tjeneste]] [[Divisjon Helsepersonell]] [[Autentisering og autorisasjon]]",
+		text: "Skrevet før nivået ble påkrevd."});
+	try {
+		var form = open(w, REVIEW, target),
+			html = w.render('<$transclude $variable="forms-edit" def=<<d>> state=<<s>>/>', form.vars);
+		assert.ok(!/Forretningsmessig endring<span class="forms-field-required">/.test(html),
+			"the edit form marks business change as required");
+		form.save();
+		var after = tagsOf(w, target);
+		assert.ok(after.indexOf("November") !== -1 && after.indexOf("november") === -1,
+			"the save was refused for want of a business change level");
+		assert.ok(!after.some(function(t) { return /^Forretningsmessig endring:/.test(t); }),
+			"the save invented a business change level");
+	} finally {
+		w.$tw.wiki.deleteTiddler(target);
+	}
+});
+
 h.test("tags the form knows nothing about are preserved", function() {
 	var w = h.fixtureWiki(),
 		target = 'Leveranse SFM: "Løse resepter" inkluderes automatisk i PLL/eMD',
@@ -444,6 +550,29 @@ h.test("tags the form knows nothing about are preserved", function() {
 		"editing discarded a tag the form does not manage");
 	assert.ok(after.indexOf("April") !== -1 && after.indexOf("Mars") === -1,
 		"the month tag was not replaced");
+});
+
+/*
+Older deliveries carry a service and an objective, and often a division too. The
+form reads the parent back in the chain's order, so it opens on the service, and
+a save leaves the objective alone: it is a tag the form did not set.
+*/
+h.test("editing an older delivery opens on its service and keeps its objective", function() {
+	var w = h.fixtureWiki(),
+		target = "Test Eldre Leveranse";
+	w.addTiddler({title: target, tags: "Leveranse 2026 Mars [[Test Gruppetest Målsetting B]] [[Test Tjeneste Med Eier]] [[Test Divisjon]]"});
+	try {
+		var form = open(w, NHN + "/forms/leveranse", target);
+		assert.equal(w.$tw.wiki.extractTiddlerDataItem(form.state, "parent"), "Test Tjeneste Med Eier");
+		form.set("month", "April");
+		form.save();
+		var after = tagsOf(w, target);
+		assert.ok(after.indexOf("Test Gruppetest Målsetting B") !== -1, "the objective tag was dropped");
+		assert.ok(after.indexOf("Test Tjeneste Med Eier") !== -1, "the service tag was dropped");
+		assert.ok(after.indexOf("April") !== -1, "the save did not run");
+	} finally {
+		w.$tw.wiki.deleteTiddler(target);
+	}
 });
 
 /* Build a review through the create path, so an editing test owns its target
@@ -701,7 +830,7 @@ h.test("a new review takes the governance tag its service's classification impli
 			var service = classified(w, c[0], c[1]),
 				review = marchReview(service);
 			made.push(service, review);
-			create(w, REVIEW, {service: service, year: EDIT_YEAR, month: "Mars"});
+			create(w, REVIEW, {service: service, year: EDIT_YEAR, month: "Mars", severity: "1"});
 			assert.ok(w.exists(review), "no review was created for " + service);
 			assert.deepEqual(w.project("nhn-governance-type", review), [c[2]], service);
 			assert.ok(w.filter("[function[nhn-reviews]]").indexOf(review) !== -1,
@@ -721,7 +850,7 @@ h.test("no review is created for a service the rules cannot place, and the form 
 	var w = h.fixtureWiki(),
 		unplaced = classified(w, "Test Styring Uplassert", ["Relatert tjeneste"]),
 		placed = classified(w, "Test Styring Plassert", ["Ekstern tjeneste", "Relatert tjeneste"]),
-		state = create(w, REVIEW, {service: unplaced, year: EDIT_YEAR, month: "Mars"}),
+		state = create(w, REVIEW, {service: unplaced, year: EDIT_YEAR, month: "Mars", severity: "1"}),
 		form = '<$transclude $variable="forms-form" def="' + REVIEW + '" state="' + state + '"/>';
 	try {
 		assert.ok(!w.exists(marchReview(unplaced)), "a review with no governance tag was created");
