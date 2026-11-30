@@ -4,7 +4,7 @@ A TiddlyWiki simplification project for **Norsk Helsenett SF (NHN)**, specifical
 
 This repo contains a snapshot of that wiki plus the deliverable: two TiddlyWiki plugins (`forms` and `nhn`, plus a theme) that add simplified navigation, guided creation and editing, grouped summaries, Excel/CSV extracts, to-do lists for the monthly reviews and yearly OKRs, reversible archiving, diacritic-insensitive search, a board delivery report that downloads as a standalone HTML file, and a data-quality page that proposes bulk fixes and applies the ones NHN approve — all on top of the existing tag-based data model, without changing it. The client brief (see the PDF below) defines the requirements; the last three came after it — the search and the report at NHN's request, the data-quality page out of the work itself.
 
-This repository is public. The wiki snapshot, mostly in Norwegian, is published here deliberately: NHN have confirmed it contains nothing private. Correspondence with NHN, such as emails and meeting notes, does not belong here. The docs record the decisions it leads to, not the correspondence itself.
+This repository is public. The wiki snapshot, mostly in Norwegian, is published here deliberately: NHN have confirmed it contains nothing private. Correspondence with NHN, such as emails and meeting notes, does not belong here, and nor does project management: plans, demo scripts and lists of open questions for the client. The docs record the decisions it leads to, not the correspondence itself.
 
 ## Building and running
 
@@ -67,14 +67,12 @@ There are two wiki folders because of a client/server split:
 mkdir bare && echo '{}' > bare/tiddlywiki.info
 npx tiddlywiki bare --load NHN_TiddlyWiki.json --savewikifolder out 'filter=[all[tiddlers]!prefix[$:/]]'
 cd out/tiddlers && rm Arkiv.tid Leveranserapport.tid Ny.tid Sammendrag.tid 'ToDo forretningsgjennomgang.tid' Tjenesteeiere.tid; cd -   # page copies, see below
-# then replace wiki/tiddlers/ with out/tiddlers/, carrying across the repo-only files listed below
+# then replace wiki/tiddlers/ with out/tiddlers/, carrying across `DefaultTiddlers.json` (see below)
 ```
 
-The filter keeps out the `$:/StoryList`-style tiddlers the bare wiki creates at boot. Some things in `wiki/tiddlers/` are **not** in the JSON export and must survive the regeneration:
+The filter keeps out the `$:/StoryList`-style tiddlers the bare wiki creates at boot. One file in `wiki/tiddlers/` is **not** in the JSON export and must survive the regeneration: `DefaultTiddlers.json` — `$:/DefaultTiddlers`, which the export omits along with every other `$:/` tiddler.
 
-- `DefaultTiddlers.json` — `$:/DefaultTiddlers`, which the export omits along with every other `$:/` tiddler.
-
-A wholesale replace loses them silently. Before committing a refresh, map every file in `wiki/tiddlers/` to its title and check that each title missing from the new export is either one of these or one NHN actually dropped. Filenames are ASCII-folded, so compare titles, not filenames.
+Before committing a refresh, map every file in `wiki/tiddlers/` to its title and check that each title missing from the new export is one NHN actually dropped. Filenames are ASCII-folded, so compare titles, not filenames.
 
 The review template `01 MAL Tjenestenavn - hovedtrekk og endringer januar 2026` is taken from the export. Until the November 2026 snapshot the repo carried a reworded template ahead of the live wiki and restored it from git after each refresh. NHN have since adopted it and revised it further, so the live wiki's copy is now the newer one.
 
