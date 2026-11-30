@@ -1,0 +1,23 @@
+title: $:/plugins/intertwingled-innovations/nhn/overrides
+tags: $:/tags/Global
+
+\whitespace trim
+\define nhn-own-plugins() [[$:/plugins/tiddlywiki/forms]] [[$:/plugins/intertwingled-innovations/nhn]] [[$:/plugins/intertwingled-innovations/nhn-theme]]
+\function nhn-override-of-own() [<currentTiddler>shadowsource[]] :intersection[enlist<nhn-own-plugins>]
+\function nhn-overrides() [all[tiddlers]is[shadow]] :filter[function[nhn-override-of-own]] +[sort[title]]
+\function nhn-override-identical() [<currentTiddler>forms-shadow-diff[]count[]match[0]]
+\function nhn-overrides-identical() [function[nhn-overrides]] :filter[function[nhn-override-identical]]
+\function nhn-overrides-changed() [function[nhn-overrides]] -[function[nhn-overrides-identical]]
+\function nhn-overrides-changed-pages() [function[nhn-overrides-changed]!prefix[$:/]]
+\function nhn-overrides-changed-system() [function[nhn-overrides-changed]prefix[$:/]]
+\function nhn-override-fields() [<currentTiddler>forms-shadow-diff[]join[, ]]
+
+Ordinary tiddlers that override a shadow from one of this wiki's own plugins (`forms`, `nhn`, `nhn-theme`), for the section of [[Anomalier]] that lists them.
+
+A plugin's tiddlers are shadows: built in, and shown unless an ordinary tiddler with the same title exists. Opening a shadow in the editor and saving it, even unchanged, creates such an ordinary tiddler, and from then on it hides every later version of the shadow that an updated plugin brings. Deleting the ordinary tiddler lets the shadow show through again; the shadow itself is never touched.
+
+* `nhn-overrides` — every such override, by title.
+* `nhn-overrides-identical` — those identical to their shadow, by the comparison `forms-shadow-diff` makes (it ignores save timestamps and server bookkeeping). Deleting one loses nothing.
+* `nhn-overrides-changed-pages` — overrides that differ from their shadow and are ordinary pages (no `$:/` prefix): Arkiv, Ny, Sammendrag and the rest. Someone may have changed them on purpose, so Anomalier shows the difference and offers to restore the plugin's version with a warning, rather than deleting in bulk.
+* `nhn-overrides-changed-system` — overrides of system tiddlers that differ: settings, form definitions, column lists, rule tables and the plugins' own wikitext. These are how the wiki is meant to be configured, so Anomalier only lists them.
+* `nhn-override-fields` — the fields in which an override differs from its shadow, as one comma-separated string.

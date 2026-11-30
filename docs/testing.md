@@ -1,7 +1,7 @@
 # Testing
 
 ```sh
-npm test              # run everything (274 tests, ~35s)
+npm test              # run everything (306 tests, ~50s)
 npm test -- export    # run only tests matching "export" (file, suite or test name)
 ```
 
@@ -39,6 +39,8 @@ So the suite leans towards the failure modes that are invisible at runtime: does
 | `tests/search.test.js` | D2 folding, the symmetry of query and text, and the search tab wiring |
 | `tests/merge.test.js` | Merging tag casing variants: the generic action, the family and target functions, and the Anomalier buttons that drive them |
 | `tests/drafts.test.js` | Which leftover drafts may be deleted, and the Anomalier button that deletes them |
+| `tests/delivery.test.js` | The shared rule for a delivery's service: each step of the chain, their order, year versions, ambiguity, the step list as data, the report's place map, and Sammendrag's grouping |
+| `tests/overrides.test.js` | Comparing a tiddler with the shadow it overrides, the three groups of overrides, and the Anomalier buttons that remove copies (clicked); plus the delivery anomalies |
 
 ## Writing a test
 

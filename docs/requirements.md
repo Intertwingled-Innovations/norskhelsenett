@@ -28,7 +28,7 @@ They differ only by selector and column list — which is precisely the keystone
 
 **Normalised search (D2)** — a diacritic-insensitive `forms-search` operator, wired in as the default search results tab, so typing `stotte` finds `Støtte`. Not in the brief; NHN added it later.
 
-**Leveranserapport (post-brief)** — a board-reporting page: deliveries in a chosen month range within a year, grouped by service, with a summary block, a highlighted section for deliveries linked to no service, and a **standalone HTML download** whose links are permalinks into the live wiki. Not in the brief; added in August 2026.
+**Leveranserapport (post-brief)** — a board-reporting page: deliveries in a chosen month range within a year, grouped by service, with a summary block, a highlighted section for deliveries linked to no service, and a **standalone HTML download** whose links are permalinks into the live wiki. Not in the brief; added in August 2026. Since November 2026 a delivery is placed by one shared rule — its service, else through its result or objective to a service, else under its division — the same rule Sammendrag uses.
 
 **Business-review template and Power BI link (post-brief)** — in September 2026 the review template's wording changed, and each review gained an automatic link to its service's Power BI finance report. The link is stored on the service (`powerbi`, optional `powerbi-tekst`), filled in from suggestions drawn from each service's latest review on **Tjenesteeiere**, and appended to every review the form creates. The review ToDo compares against the seeded text, link included.
 

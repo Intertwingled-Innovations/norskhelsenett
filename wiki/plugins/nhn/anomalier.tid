@@ -97,7 +97,7 @@ Resultater er ofte tagget både sin Målsetting og tjenesten eller teamet, slik 
 
 !! 6. Duplikate tiddlere med årsversjoner
 
-Tiltak finnes både som `X` og som `X 2025` / `X 2026`, som tagger hverandre og fremstår som duplikater i strukturen.
+Tiltak finnes både som `X` og som `X 2025` / `X 2026`, som tagger hverandre og fremstår som duplikater i strukturen. Fra 2027 får hvert år sin egen tiddler. For leveranser løses dette automatisk: en leveranse som er tagget med både `X` og `X 2025`, hører til versjonen for sitt eget år (se punkt 14).
 
 !! 7. Inkonsistent `Domene`-nivå
 
@@ -229,3 +229,94 @@ Periodevelgeren i sidemenyen skjuler aldri innhold uten årstagg. Disse tjeneste
 <div class="nhn-anomaly-list">
 <$list filter="[function[nhn-services-undated]]"><$transclude $variable="forms-tag-or-link" title=<<currentTiddler>>/><br></$list>
 </div>
+
+!! 14. Leveranser som peker til mer enn én tjeneste
+
+En leveranse hører til nøyaktig én tjeneste. Leveransene nedenfor er tagget slik at de peker til flere tjenester, også etter at årsversjonene er tatt hensyn til (en leveranse fra 2025 hører til `X 2025` heller enn `X`). Rapportene plasserer dem under den første tjenesten i alfabetisk rekkefølge, slik at plasseringen er stabil, men det bør rettes: åpne leveransen og velg én overordnet med «Rediger strukturert».
+
+''Leveranser med flere mulige tjenester:''&#32;<$count filter="[function[nhn-deliveries-ambiguous]]"/>
+
+<% if [function[nhn-deliveries-ambiguous]limit[1]] %>
+<table class="nhn-anomaly-table">
+<thead>
+<tr><th>Leveranse</th><th>Peker til</th><th>Plasseres under</th></tr>
+</thead>
+<tbody>
+<$list filter="[function[nhn-deliveries-ambiguous]]" variable="lev">
+<tr>
+<td><$link to=<<lev>>/></td>
+<td><$list filter="[<lev>] :map[function[nhn-delivery-tier]] +[enlist-input[]]" variable="svc"><$transclude $variable="forms-tag-or-link" title=<<svc>>/>&#32;</$list></td>
+<td><$transclude $variable="forms-tag-or-link" title={{{ [<lev>] :map[function[nhn-delivery-place]] }}}/></td>
+</tr>
+</$list>
+</tbody>
+</table>
+<% endif %>
+
+!! 15. Leveranser som er tagget med en annen leveranse
+
+En leveranse kan ikke ligge under en annen leveranse. Taggen teller ikke med når leveransen plasseres, så leveransen havner der de andre taggene fører den, eller blant leveransene uten tjenestekobling. Velg en tjeneste, et resultat, en målsetting eller en divisjon som overordnet i stedet.
+
+''Leveranser tagget med en leveranse:''&#32;<$count filter="[function[nhn-deliveries-under-delivery]]"/>
+
+<div class="nhn-anomaly-list">
+<$list filter="[function[nhn-deliveries-under-delivery]]"><$link/>&#32;(under&#32;<$list filter="[<currentTiddler>tags[]tag[Leveranse]]" variable="parent"><$link to=<<parent>>/></$list>)<br></$list>
+</div>
+
+!! 16. Plugintiddlere som er overstyrt av en lokal kopi
+
+Sidene og innstillingene som følger med pluginene (Arkiv, Leveranserapport, Ny, Sammendrag, ToDo-sidene og resten) er //skyggetiddlere//: de ligger inne i pluginen og ikke som vanlige tiddlere. Når en skyggetiddler åpnes i redigeringsmodus og lagres, også uten endringer, lager TiddlyWiki en vanlig kopi som tar over for den innebygde versjonen. Kopien skjuler deretter alle senere forbedringer når pluginen oppdateres. Sletter man kopien, kommer den innebygde versjonen til syne igjen; selve skyggetiddleren røres aldri.
+
+<$let identical={{{ [function[nhn-overrides-identical]] +[format:titlelist[]join[ ]] }}}
+	pages={{{ [function[nhn-overrides-changed-pages]] +[format:titlelist[]join[ ]] }}}
+	system={{{ [function[nhn-overrides-changed-system]] +[format:titlelist[]join[ ]] }}}>
+
+''Kopier som er helt like pluginversjonen:''&#32;<$text text={{{ [enlist<identical>count[]] }}}/>
+
+<% if [enlist<identical>limit[1]] %>
+<p>Disse kan fjernes uten at noe går tapt: siden ser lik ut etterpå, men følger med når pluginen oppdateres.</p>
+<table class="nhn-anomaly-table">
+<tbody>
+<$list filter="[enlist<identical>]" variable="copy">
+<tr>
+<td><$link to=<<copy>>/></td>
+<td><$button class="tc-btn-invisible nhn-override-remove"><$action-deletetiddler $tiddler=<<copy>>/>Fjern kopien</$button></td>
+</tr>
+</$list>
+</tbody>
+</table>
+<$button class="tc-btn-big-green">
+<$list filter="[enlist<identical>]" variable="copy"><$action-deletetiddler $tiddler=<<copy>>/></$list>
+Fjern alle&#32;<$text text={{{ [enlist<identical>count[]] }}}/>&#32;kopiene
+</$button>
+<% endif %>
+
+''Sider som er endret lokalt:''&#32;<$text text={{{ [enlist<pages>count[]] }}}/>
+
+<% if [enlist<pages>limit[1]] %>
+<p>Disse sidene er forskjellige fra pluginversjonen. Det kan være en bevisst endring, eller pluginen kan ha blitt oppdatert etter at kopien ble lagret. Se gjennom forskjellen før du velger. Knappen gjenoppretter pluginversjonen og <strong>sletter den lokale kopien med endringene</strong>; eksporter kopien først hvis endringene skal tas vare på. Handlingen kan ikke angres.</p>
+<$list filter="[enlist<pages>]" variable="copy">
+<details class="nhn-override">
+<summary><$link to=<<copy>>/>&#32;— forskjellig i:&#32;<$text text={{{ [<copy>forms-shadow-diff[]join[, ]] }}}/></summary>
+<% if [<copy>forms-shadow-diff[]match[tags]] %>
+<p>Tagger i kopien:&#32;<$list filter="[<copy>tags[]]" variable="t"><$transclude $variable="forms-tag-or-link" title=<<t>>/>&#32;</$list><br>
+Tagger i pluginversjonen:&#32;<$list filter="[<copy>forms-shadow-field[tags]enlist-input[]]" variable="t"><$transclude $variable="forms-tag-or-link" title=<<t>>/>&#32;</$list></p>
+<% endif %>
+<% if [<copy>forms-shadow-diff[]match[text]] %>
+<p>Endringer i teksten, fra pluginversjonen til kopien:</p>
+<pre class="nhn-override-diff"><$diff-text source={{{ [<copy>forms-shadow-field[text]] }}} dest={{{ [<copy>get[text]] }}} cleanup="semantic"/></pre>
+<% endif %>
+<$button class="tc-btn-big-green"><$action-deletetiddler $tiddler=<<copy>>/>Gjenopprett pluginversjonen av&#32;<$text text=<<copy>>/></$button>
+</details>
+</$list>
+<% endif %>
+
+''Innstillinger og systemtiddlere som er endret lokalt:''&#32;<$text text={{{ [enlist<system>count[]] }}}/>
+
+<% if [enlist<system>limit[1]] %>
+<p>Endrede innstillinger, skjemadefinisjoner, kolonnelister og regeltabeller er den vanlige måten å tilpasse wikien på, så de listes bare til orientering. Slett tiddleren for å gå tilbake til pluginens standard.</p>
+<div class="nhn-anomaly-list">
+<$list filter="[enlist<system>]" variable="copy"><$link to=<<copy>>/>&#32;— forskjellig i:&#32;<$text text={{{ [<copy>forms-shadow-diff[]join[, ]] }}}/><br></$list>
+</div>
+<% endif %>
+</$let>

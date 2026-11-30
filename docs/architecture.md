@@ -44,13 +44,14 @@ Both plugins are flat folders of small tiddlers. Nothing is generated; every fil
 | `tree.tid` | `forms-tree`: cycle-safe collapsible tree over a relation function; `forms-tag-or-link`: the one way to display a tag (see D6) |
 | `group.tid` | `forms-group`: group-by tree over projection functions and parallel sort keys |
 | `grouped-view.tid` | `forms-grouped-view`: set picker plus ordering picker over a JSON catalogue |
-| `form.tid` | `forms-form` and `forms-create-actions`: guided creation from a definition, including the *derived* values a form shows rather than asks for and may require before it will create anything |
+| `form.tid` | `forms-form` and `forms-create-actions`: guided creation from a definition, including the *derived* values a form shows rather than asks for and may require before it will create anything, inputs required only when creating (`"required": "create"`), and select options grouped under headings by a named function (`"group"`) |
 | `edit.tid` | `forms-edit`, `forms-load-actions`, `forms-save-actions`: the definition run backwards. A definition's `owns` filter names a tag family the form replaces outright on save |
 | `rules.tid` | `forms-rule-result`: the first rule of a JSON table that a set of values satisfies — a mapping kept as data |
 | `todo.tid` | `forms-todo-*`: who owes what this period, and whether it is real |
 | `export.tid` | `forms-export`: preview table and download link |
 | `csv.js` | `forms-csv`, `forms-datauri`: CSV with a UTF-8 BOM (D4) |
 | `fold.js` | `fold`, `forms-search`: diacritic-insensitive folding and search (D2) |
+| `shadow.js` | `forms-shadow-diff`, `forms-shadow-field`: how an ordinary tiddler differs from the shadow it overrides, ignoring save timestamps and server bookkeeping. The core can list a shadow's field names but not read their values |
 | `merge.tid` | `forms-merge-tags`: merge a set of tags into one, renaming the tag's own tiddler where that completes the merge |
 | `labels.tid` | `$:/config/forms/labels` — neutral UI captions, meant to be overridden |
 | `fold-map.tid` | `$:/config/forms/fold-map` — letters normalisation cannot fold |
@@ -61,6 +62,8 @@ Both plugins are flat folders of small tiddlers. Nothing is generated; every fil
 | Files | Hold |
 |---|---|
 | `governance.tid`, `services.tid`, `review.tid`, `deliveries.tid`, `summaries.tid` | The selectors and relations: what counts as a service, a review, a delivery, an objective, a result |
+| `delivery-service.tid`, `delivery-steps.tid` | The one rule for where a delivery belongs (`nhn-delivery-place`): service, else result → objective → service, else objective → service, else division. Year versions resolve by the delivery's year; what stays ambiguous is reported. The step order is the data tiddler `delivery-steps`. Also the Leveranse form's parent read-back and picker headings |
+| `overrides.tid` | Ordinary tiddlers overriding a shadow from `forms`, `nhn` or `nhn-theme`, sorted into identical copies, changed pages and changed system tiddlers, for Anomalier |
 | `projections.tid` | The shared column and group-key vocabulary |
 | `kinds.tid`, `kind-colours.tid`, `kind-forms.tid` | Tag→kind classification, its colours, and which kind opens which form |
 | `months.tid`, `month-names.tid` | Lookup tables for month names and ordinals |
@@ -148,7 +151,7 @@ Anywhere the UI displays a tag, or a link to something that acts as a tag — tr
 
 ### D7 — Bulk data-quality fixes propose first, and never delete content
 
-[[Anomalier]] reports thirteen classes of problem; the mechanical ones it also offers to fix — the tag casing drift (class 2), the leftover edit drafts (class 10) and reviews still carrying a retired governance tag (class 12). The same rules hold for any such action. Class 12 shows every row it would change — the review, the tag it has, the tag its service implies today — and has one button per year, because whether 2024's history should be rewritten to 2026's classification is NHN's call, not a default.
+[[Anomalier]] reports sixteen classes of problem; the mechanical ones it also offers to fix — the tag casing drift (class 2), the leftover edit drafts (class 10), reviews still carrying a retired governance tag (class 12) and copies of plugin tiddlers that are identical to the plugin's version (class 16). A copy that *differs* is restored only one at a time, after its difference has been shown, because it may be a deliberate change. The same rules hold for any such action. Class 12 shows every row it would change — the review, the tag it has, the tag its service implies today — and has one button per year, because whether 2024's history should be rewritten to 2026's classification is NHN's call, not a default.
 
 **Propose, don't decide.** The page shows the whole family — every spelling, how many tiddlers carry each, which one would be kept — and the count of writes a click costs, before there is anything to click. The kept spelling is a *choice* with the most-used variant preselected, not a verdict: `Ekstern Tjeneste` outnumbers `Ekstern tjeneste` more than four to one, while the `Styring …` tags and the rest of the taxonomy spell it in lower case. A merge that always trusted the count would normalise the corpus onto the spelling NHN's own vocabulary disagrees with. The data is NHN's, so the direction is theirs.
 
@@ -171,6 +174,10 @@ Gotchas that have already cost time in this project:
 - **`$wikify` re-renders its children whenever its text changes.** The form engine wikifies the title template to preview the title, and the title of most forms is built from what was typed. With the inputs inside that `$wikify`, every keystroke destroyed and rebuilt the input, so the caret jumped out of the field after each character — the *Tjenestenavn* field could not be typed into at all. Keep an input outside any `$wikify` whose text it feeds; only the preview and the buttons belong inside. Nothing in the markup differs between the two arrangements, so only a test that compares widget and DOM identity across a refresh can see it.
 - **`:map:flat` yields an empty string, not nothing, for an item whose run returns no results.** Plain `:map` documents this; `:flat` reads as though it would simply contribute nothing, and it does not. A function ending in `:map:flat[…]` therefore returns `[""]` where it looks as if it returns `[]`, and that is *truthy*: a `:filter[function[f]]` built on it keeps everything, and a count of its results is 1. End such a function with `+[!is[blank]]`. This reached the governance-tag lookup — a service the rules could not place appeared to have a tag, an empty one — and was caught by a test asserting `[]`.
 - **`:and` is not logical AND.** It pipes the accumulated results into the next run and replaces them with that run's output. A run that ignores its input — one starting with a constant, or with `function[…]` — therefore *resurrects* an empty accumulator, turning a false condition true. Chain conditions inside a single run (`[<x>!is[blank]!is[tiddler]]`) or use `:filter`, which really does keep only what survives. This bug reached the duplicate-tiddler guard in the form engine and was caught by a test, not by reading the code.
+
+- **`:then` keeps its input when its run returns nothing.** It reads as "replace with this run's output if the input was non-empty", and it is that only when the run produces something; otherwise the input passes through. A guard written `[<step>!is[blank]] :then[function<step>,<d>]` therefore yielded the step's *name* whenever the step found nothing, and the delivery rule took it for a service. Use `:map:flat` and drop the blank it yields, as `nhn-delivery-step-tier` does.
+- **An undefined variable is an empty list, not an empty string.** `[<forms-editing>!match[yes]]` is empty when `forms-editing` is unset, so a test for "not editing" written that way is never true. Test the positive case and count it: `:filter[function[forms-is-editing]count[]match[0]]`.
+- **`function` given a name it cannot find passes its input through.** With a dynamic name (`function<step>`) a typo or a blank name turns into "every input is a result". Guard the blank case and pin the names with a test, as `delivery.test.js` does for the step list.
 
 The TiddlyWiki5 source is available in a sibling working directory (`../TiddlyWiki5`) for checking core behaviour.
 

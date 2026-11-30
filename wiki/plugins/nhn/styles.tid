@@ -170,3 +170,8 @@ code-body: yes
 	font-size: 0.9em;
 	color: <<colour muted-foreground>>;
 }
+
+.nhn-override { margin: 0.5em 0; }
+.nhn-override summary { cursor: pointer; }
+.nhn-override-diff { white-space: pre-wrap; max-height: 30em; overflow: auto; }
+.nhn-override-remove { color: <<colour primary>>; text-decoration: underline; }
