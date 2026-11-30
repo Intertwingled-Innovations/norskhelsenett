@@ -46,19 +46,21 @@ Leveranser per tjeneste for en valgt periode — måneder innenfor ett år — t
 <% if [<from-ord>compare:number:gt<to-ord>] %>
 <div class="nhn-rapport-warning">«Fra måned» er etter «til måned» — velg en gyldig periode.</div>
 <% else %>
-<$let report-known-services={{{ [function[nhn-services]] +[format:titlelist[]join[ ]] }}}
-	report-set={{{ [function[nhn-report-set],<report-year>,<from-ord>,<to-ord>] +[format:titlelist[]join[ ]] }}}
+<$let report-set={{{ [function[nhn-report-set],<report-year>,<from-ord>,<to-ord>] +[format:titlelist[]join[ ]] }}}>
+<$let report-by-place={{{ [function[nhn-report-by-place],<report-set>] }}}
 	report-services={{{ [function[nhn-report-services],<report-year>,<from-ord>,<to-ord>] +[format:titlelist[]join[ ]] }}}>
 <$let report-unlinked={{{ [function[nhn-report-unlinked]] +[format:titlelist[]join[ ]] }}}>
 <$let n-period={{{ [enlist<report-set>count[]] }}}
 	n-unlinked={{{ [enlist<report-unlinked>count[]] }}}
+	n-division={{{ [enlist<report-set>] :filter[function[nhn-delivery-division]] +[count[]] }}}
 	doc-title={{{ [function[nhn-report-months],<from-ord>,<from-ord>] =[function[nhn-report-months],<to-ord>,<to-ord>] +[unique[]join[–]addprefix[Leveranserapport ]addsuffix[ ]addsuffix<report-year>] }}}
 	report-filename={{{ [<report-year>addprefix[leveranserapport-]addsuffix[-]addsuffix<from-ord>addsuffix[-]addsuffix<to-ord>addsuffix[.html]] }}}>
 
 <div class="nhn-rapport-summary">
-Tjenester med leveranser:&#32;<strong><$text text={{{ [enlist<report-services>count[]] }}}/></strong>
+Tjenester med leveranser:&#32;<strong><$text text={{{ [enlist<report-services>] :filter[function[nhn-report-is-service]] +[count[]] }}}/></strong>
 &nbsp;·&nbsp;Leveranser i perioden:&#32;<strong><$text text=<<n-period>>/></strong>
-&nbsp;·&nbsp;Koblet til minst én tjeneste:&#32;<strong><$text text={{{ [<n-period>subtract<n-unlinked>] }}}/></strong>
+&nbsp;·&nbsp;Koblet til en tjeneste:&#32;<strong><$text text={{{ [<n-period>subtract<n-unlinked>subtract<n-division>] }}}/></strong>
+<% if [<n-division>compare:number:gt[0]] %>&nbsp;·&nbsp;Kun koblet til divisjon:&#32;<strong><$text text=<<n-division>>/></strong><% endif %>
 &nbsp;·&nbsp;Uten tjenestekobling:&#32;<strong><$text text=<<n-unlinked>>/></strong>
 &nbsp;·&nbsp;Totalt i datasettet:&#32;<strong><$text text={{{ [function[nhn-deliveries]count[]] }}}/></strong>
 </div>
@@ -89,6 +91,7 @@ Tjenester med leveranser:&#32;<strong><$text text={{{ [enlist<report-services>co
 </div>
 <% endif %>
 
+</$let>
 </$let>
 </$let>
 </$let>

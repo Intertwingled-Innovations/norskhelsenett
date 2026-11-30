@@ -24,18 +24,20 @@ title: $:/plugins/intertwingled-innovations/nhn/rapport/html-body
 	tv-wikilink-template={{{ [[$uri_encoded$]addprefix<nhn-permalink-prefix>] }}}
 	from-name={{{ [function[nhn-report-months],<from-ord>,<from-ord>] }}}
 	to-name={{{ [function[nhn-report-months],<to-ord>,<to-ord>] }}}
-	report-known-services={{{ [function[nhn-services]] +[format:titlelist[]join[ ]] }}}
-	report-set={{{ [function[nhn-report-set],<report-year>,<from-ord>,<to-ord>] +[format:titlelist[]join[ ]] }}}
+	report-set={{{ [function[nhn-report-set],<report-year>,<from-ord>,<to-ord>] +[format:titlelist[]join[ ]] }}}>
+<$let report-by-place={{{ [function[nhn-report-by-place],<report-set>] }}}
 	report-services={{{ [function[nhn-report-services],<report-year>,<from-ord>,<to-ord>] +[format:titlelist[]join[ ]] }}}>
 <$let report-unlinked={{{ [function[nhn-report-unlinked]] +[format:titlelist[]join[ ]] }}}>
 <$let n-period={{{ [enlist<report-set>count[]] }}}
-	n-unlinked={{{ [enlist<report-unlinked>count[]] }}}>
+	n-unlinked={{{ [enlist<report-unlinked>count[]] }}}
+	n-division={{{ [enlist<report-set>] :filter[function[nhn-delivery-division]] +[count[]] }}}>
 <a id="top"></a>
 <h1>Leveranserapport&#32;<$text text={{{ [<from-name>] [<to-name>] +[unique[]join[–]] }}}/>&#32;<$text text=<<report-year>>/></h1>
 <div class="summary">
-<b>Antall tjenester med leveranser:</b>&#32;<$text text={{{ [enlist<report-services>count[]] }}}/><br>
+<b>Antall tjenester med leveranser:</b>&#32;<$text text={{{ [enlist<report-services>] :filter[function[nhn-report-is-service]] +[count[]] }}}/><br>
 <b>Antall leveranser i valgt periode:</b>&#32;<$text text=<<n-period>>/><br>
-<b>Antall leveranser koblet til minst én tjeneste:</b>&#32;<$text text={{{ [<n-period>subtract<n-unlinked>] }}}/><br>
+<b>Antall leveranser koblet til en tjeneste:</b>&#32;<$text text={{{ [<n-period>subtract<n-unlinked>subtract<n-division>] }}}/><br>
+<% if [<n-division>compare:number:gt[0]] %><b>Antall leveranser kun koblet til divisjon:</b>&#32;<$text text=<<n-division>>/><br><% endif %>
 <b>Antall leveranser uten tjenestekobling:</b>&#32;<$text text=<<n-unlinked>>/><br>
 <b>Antall leveranser totalt i datasettet:</b>&#32;<$text text={{{ [function[nhn-deliveries]count[]] }}}/>
 </div>
@@ -75,6 +77,7 @@ title: $:/plugins/intertwingled-innovations/nhn/rapport/html-body
 <div class="back-to-top"><a href="#top">Til toppen</a></div>
 </div>
 <% endif %>
+</$let>
 </$let>
 </$let>
 </$let>

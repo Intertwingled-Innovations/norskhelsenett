@@ -6,9 +6,9 @@ type: application/json
 	"caption": "Leveranser",
 	"set": "[function[nhn-deliveries]]",
 	"orderings": [
-		{"caption": "År → måned → tjeneste", "groups": "nhn-year nhn-month nhn-service-group", "sorts": "nhn-year-sortkey nhn-month-ord nhn-service-sortkey"},
-		{"caption": "Tjeneste → år → måned", "groups": "nhn-service-group nhn-year nhn-month", "sorts": "nhn-service-sortkey nhn-year-sortkey nhn-month-ord"},
-		{"caption": "År → tjeneste", "groups": "nhn-year nhn-service-group", "sorts": "nhn-year-sortkey nhn-service-sortkey"}
+		{"caption": "År → måned → tjeneste", "groups": "nhn-year nhn-month nhn-delivery-group", "sorts": "nhn-year-sortkey nhn-month-ord nhn-delivery-group-sortkey"},
+		{"caption": "Tjeneste → år → måned", "groups": "nhn-delivery-group nhn-year nhn-month", "sorts": "nhn-delivery-group-sortkey nhn-year-sortkey nhn-month-ord"},
+		{"caption": "År → tjeneste", "groups": "nhn-year nhn-delivery-group", "sorts": "nhn-year-sortkey nhn-delivery-group-sortkey"}
 	]
 },
 {

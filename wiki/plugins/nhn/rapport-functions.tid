@@ -6,11 +6,18 @@ tags: $:/tags/Global
 \function nhn-report-year-set(year) [function[nhn-deliveries]] :filter[function[nhn-year-raw]match<year>]
 \function nhn-report-set(year,fromord,toord) [function[nhn-report-year-set],<year>] :filter[function[nhn-report-in-range],<fromord>,<toord>]
 \function nhn-report-months-with-data(year) [function[nhn-report-year-set],<year>] :map:flat[function[nhn-month-raw]] +[!is[blank]unique[]] :sort[function[nhn-month-ord]]
-\function nhn-report-known-services() [enlist<report-known-services>] :else[function[nhn-services]]
-\function nhn-report-service-of() [<currentTiddler>tags[]] :intersection[function[nhn-report-known-services]]
-\function nhn-report-services(year,fromord,toord) [function[nhn-report-set],<year>,<fromord>,<toord>] :map:flat[function[nhn-report-service-of]] +[!is[blank]unique[]sort[]]
-\function nhn-report-for(svc) [enlist<report-set>] :filter[function[nhn-report-service-of]match<svc>]
-\function nhn-report-unlinked() [enlist<report-set>] :filter[function[nhn-report-service-of]count[]match[0]]
+\function nhn-report-service-of() [function[nhn-delivery-place]]
+\define nhn-report-no-place() (Uten tjeneste)
+\function nhn-report-key() [function[nhn-delivery-place]] :else[<nhn-report-no-place>]
+\function nhn-report-appended() [<accumulator>!is[blank]jsonget<nhn-report-key>] [<currentTiddler>format:titlelist[]] +[join[ ]]
+\function nhn-report-by-place(set) [enlist<set>] :reduce[<accumulator>!is[blank]else[{}]jsonset<nhn-report-key>,<nhn-report-appended>]
+\function nhn-report-for-bound(key) [<report-by-place>jsonget<key>enlist-input[]]
+\function nhn-report-services(year,fromord,toord) [function[nhn-report-set],<year>,<fromord>,<toord>] :map:flat[function[nhn-report-service-of]] +[!is[blank]unique[]] :sort[function[nhn-delivery-group-sortkey]]
+\function nhn-report-is-service() [<currentTiddler>tag[Divisjon]!tag[Domene]count[]match[0]]
+\function nhn-report-for-computed(svc) [enlist<report-set>] :filter[function[nhn-report-service-of]match<svc>]
+\function nhn-report-for(svc) [<report-by-place>!is[blank]] :map:flat[function[nhn-report-for-bound],<svc>] :else[function[nhn-report-for-computed],<svc>] +[!is[blank]]
+\function nhn-report-unlinked-computed() [enlist<report-set>] :filter[function[nhn-report-service-of]count[]match[0]]
+\function nhn-report-unlinked() [<report-by-place>!is[blank]] :map:flat[function[nhn-report-for-bound],<nhn-report-no-place>] :else[function[nhn-report-unlinked-computed]] +[!is[blank]]
 \function nhn-report-yy() [function[nhn-year-raw]sort[]last[]split[]last[2]join[]]
 \function nhn-report-month-last() [function[nhn-month-raw]] :sort[function[nhn-month-ord]] +[last[]]
 \function nhn-report-prefix() [function[nhn-report-month-last]] :map[function[nhn-month-ord]] =[function[nhn-report-yy]] +[join[/]regexp[^\d\d/\d\d$]]
@@ -30,9 +37,10 @@ Selectors and projections for the [[Leveranserapport]] (board delivery report): 
 
 * `nhn-report-in-range(fromord,toord)` — truthy when the tiddler carries a month tag whose ordinal falls within the inclusive range. Month tags are matched case-insensitively via `nhn-month-raw`, so a lowercase `juni` counts.
 * `nhn-report-set(year,fromord,toord)` — deliveries (per `nhn-deliveries`, so archived content and the `mal` template stay out) tagged with the year and at least one in-range month.
-* `nhn-report-service-of` — the services a delivery links to: its tags intersected with the known services. It reads the title-list variable `<report-known-services>` when the caller has bound it (the page and the export template do — evaluating `nhn-services` once instead of once per delivery per service turns an ~14s render into ~1s), and falls back to evaluating `nhn-services` itself when unbound, so a bare call is slow but never wrong. Deliberately //stricter// than `nhn-servicename` (used by Sammendrag): a board report should group under real service entities (service-type tag //and// a business unit), not under any tiddler that happens to carry a service-type tag. This matches the client's own report generator.
-* `nhn-report-services(year,fromord,toord)` — the services those deliveries link to, sorted.
-* `nhn-report-for(svc)` / `nhn-report-unlinked()` — the deliveries in `<report-set>` (a title-list variable bound by the caller) belonging to one service, and those linking to none. A delivery tagged with several services appears under each; the two shapes partition the set: every member is either linked or unlinked.
+* `nhn-report-service-of` — where a delivery is placed: the service, or failing that the division, that the shared rule `nhn-delivery-place` gives it (in [[$:/plugins/intertwingled-innovations/nhn/delivery-service]]). It is one title or none, so a delivery appears in exactly one section.
+* `nhn-report-by-place(set)` — a JSON map from each place to the title list of the deliveries placed there, with the unplaced ones under `(Uten tjeneste)`. The page and the export template bind it once as `report-by-place`, so the rule runs once per delivery; without it, every section would place every delivery again.
+* `nhn-report-services(year,fromord,toord)` — the places those deliveries resolve to: services by title, then any division a delivery is placed under directly. `nhn-report-is-service` tells the two apart for the summary counts.
+* `nhn-report-for(svc)` / `nhn-report-unlinked()` — the deliveries in `<report-set>` placed under one service or division, and those with no place. They read `report-by-place` when it is bound and compute from `report-set` otherwise, so an unbound call is slower but never wrong. Since a delivery has at most one place, the per-section subsets and the unlinked set partition the report set.
 * `nhn-report-prefix` — the `MM/ÅÅ` display prefix from the //latest// month tag (deliberately deterministic where the tag order is not) and the latest year tag; empty unless both parts exist, never a half prefix.
 * `nhn-report-sortkey` — prefix + title, so deliveries sort chronologically then alphabetically; undated ones sort by bare title.
 * `nhn-report-months(fromord,toord)` — the canonical month names in the range, for captions.

@@ -1,0 +1,76 @@
+title: $:/plugins/intertwingled-innovations/nhn/delivery-service
+tags: $:/tags/Global
+
+\whitespace trim
+\function nhn-delivery-service-candidate() [<currentTiddler>!regexp[^\d\d ]] :filter[function[nhn-is-service]] :filter[function[nhn-has-business-unit]]
+\function nhn-own-services() [<currentTiddler>tags[]] :filter[function[nhn-delivery-service-candidate]]
+\function nhn-result-services-via-objective() [<currentTiddler>tags[]] :filter[tag[Målsetting]] :map:flat[function[nhn-own-services]] +[!is[blank]unique[]]
+\function nhn-result-services() [function[nhn-result-services-via-objective]] :else[function[nhn-own-services]]
+\function nhn-delivery-step-service(d) [<d>tags[]] :filter[function[nhn-delivery-service-candidate]]
+\function nhn-delivery-step-result(d) [<d>tags[]] :filter[tag[Resultat]] :map:flat[function[nhn-result-services]] +[!is[blank]unique[]]
+\function nhn-delivery-step-objective(d) [<d>tags[]] :filter[tag[Målsetting]] :map:flat[function[nhn-own-services]] +[!is[blank]unique[]]
+\function nhn-delivery-step-division(d) [<d>tags[]] :filter[function[nhn-is-division]]
+\function nhn-shares-year(d) [<currentTiddler>tags[]regexp[^\d{4}$]] :intersection[<d>tags[]regexp[^\d{4}$]]
+\function nhn-title-year-shared(d) [<currentTiddler>split[ ]last[]regexp[^\d{4}$]] :intersection[<d>tags[]regexp[^\d{4}$]]
+\function nhn-tier-titled-year(d,c) [enlist<c>] :filter[function[nhn-title-year-shared],<d>]
+\function nhn-tier-same-year(d,c) [enlist<c>] :filter[function[nhn-shares-year],<d>]
+\function nhn-tier-undated(c) [enlist<c>] :filter[function[nhn-year-raw]count[]match[0]]
+\function nhn-delivery-tier-of(d,c) [function[nhn-tier-titled-year],<d>,<c>] :else[function[nhn-tier-same-year],<d>,<c>] :else[function[nhn-tier-undated],<c>] :else[enlist<c>]
+\function nhn-delivery-tier-sorted(d,c) [function[nhn-delivery-tier-of],<d>,<c>] +[sort[]format:titlelist[]join[ ]]
+\function nhn-delivery-tier-joined(d,c) [enlist<c>count[]match[1]then<c>] :else[function[nhn-delivery-tier-sorted],<d>,<c>]
+\function nhn-delivery-step-tier(d,step) [<step>!is[blank]] :map:flat[function<step>,<d>] +[!is[blank]format:titlelist[]join[ ]] :map[function[nhn-delivery-tier-joined],<d>,<currentTiddler>]
+\function nhn-delivery-step-n(d,n) [enlist{$:/plugins/intertwingled-innovations/nhn/config/delivery-steps}nth<n>] :map[function[nhn-delivery-step-tier],<d>,<currentTiddler>] +[!is[blank]]
+\function nhn-delivery-tier-for(d) [function[nhn-delivery-step-n],<d>,[1]] :else[function[nhn-delivery-step-n],<d>,[2]] :else[function[nhn-delivery-step-n],<d>,[3]] :else[function[nhn-delivery-step-n],<d>,[4]] :else[function[nhn-delivery-step-n],<d>,[5]] :else[function[nhn-delivery-step-n],<d>,[6]]
+\function nhn-delivery-tier() [function[nhn-delivery-tier-for],<currentTiddler>]
+\function nhn-delivery-place() [function[nhn-delivery-tier]enlist-input[]first[]]
+\function nhn-delivery-service() [function[nhn-delivery-place]] :filter[function[nhn-is-division]count[]match[0]]
+\function nhn-delivery-division() [function[nhn-delivery-place]] :filter[function[nhn-is-division]]
+\function nhn-delivery-ambiguous() [function[nhn-delivery-tier]enlist-input[]count[]compare:number:gt[1]]
+\function nhn-deliveries-ambiguous() [function[nhn-deliveries]] :filter[function[nhn-delivery-ambiguous]] +[sort[title]]
+\function nhn-deliveries-under-delivery() [function[nhn-deliveries]] :filter[<currentTiddler>tags[]tag[Leveranse]] +[sort[title]]
+\function nhn-delivery-parent-service-tag() [<currentTiddler>tags[]] :filter[function[nhn-delivery-service-candidate]] +[first[]]
+\function nhn-delivery-parent-result-tag() [<currentTiddler>tags[]] :filter[tag[Resultat]] +[first[]]
+\function nhn-delivery-parent-objective-tag() [<currentTiddler>tags[]] :filter[tag[Målsetting]] +[first[]]
+\function nhn-delivery-parent-division-tag() [<currentTiddler>tags[]] :filter[function[nhn-is-division]] +[first[]]
+\function nhn-delivery-parent() [function[nhn-delivery-parent-service-tag]] :else[function[nhn-delivery-parent-result-tag]] :else[function[nhn-delivery-parent-objective-tag]] :else[function[nhn-delivery-parent-division-tag]]
+\function nhn-parent-as-service() [<currentTiddler>] :filter[function[nhn-delivery-service-candidate]]
+\function nhn-parent-as-result() [<currentTiddler>tag[Resultat]] :map:flat[function[nhn-result-services]] +[!is[blank]sort[]]
+\function nhn-parent-as-objective() [<currentTiddler>tag[Målsetting]] :map:flat[function[nhn-own-services]] +[!is[blank]sort[]]
+\function nhn-parent-services() [function[nhn-parent-as-service]] :else[function[nhn-parent-as-result]] :else[function[nhn-parent-as-objective]]
+\function nhn-parent-group() [<currentTiddler>tag[Resultat]then[Resultat]] :else[<currentTiddler>tag[Målsetting]then[Målsetting]] :else[<currentTiddler>tag[Divisjon]!tag[Domene]then[Divisjon]] :else[[Tjeneste]]
+\function nhn-delivery-group() [function[nhn-delivery-place]] :else[[(Uten tjeneste)]]
+\function nhn-delivery-group-sortkey() [<currentTiddler>match[(Uten tjeneste)]then[ÿÿ]] :else[<currentTiddler>tag[Divisjon]!tag[Domene]addprefix[ÿ]] :else[<currentTiddler>]
+
+The one rule for where a delivery (`Leveranse`) belongs. The Leveranserapport, its HTML download and the Leveranser view in Sammendrag all place a delivery through `nhn-delivery-place`, so a delivery appears under the same service wherever it is shown.
+
+! The chain
+
+A delivery is tagged with its nearest parent, at whatever level fits, and the rule climbs from there. The steps are tried in the order listed in [[$:/plugins/intertwingled-innovations/nhn/config/delivery-steps]], and the first step that finds anything decides:
+
+# `nhn-delivery-step-service` — the delivery is tagged with a service.
+# `nhn-delivery-step-result` — it is tagged with a `Resultat`. The result's service is its `Målsetting`'s service; a result with no objective, or whose objective has no service, falls back to a service the result is tagged with itself.
+# `nhn-delivery-step-objective` — it is tagged with a `Målsetting`, and the objective's service is used.
+# `nhn-delivery-step-division` — it is tagged with a division (`Divisjon`, not `Domene`). The delivery is then placed under the division, with no service.
+
+A delivery that matches none of them has no place, and shows as not linked to a service. A delivery tagged with another delivery gets nothing from that tag: one delivery never sits under another (`nhn-deliveries-under-delivery` lists them for Anomalier).
+
+The steps are tried one at a time, and the rest are skipped once one finds something: most deliveries are tagged with their service, so most placements cost one step. The rule reads up to six steps.
+
+The step list is data. Removing a step, or reordering them, is an override of that one tiddler; deleting the override restores the default. Each name must be a function defined here: `function` given a name it cannot find passes its input through unchanged, so a misspelt step would offer every tiddler as a candidate. A test checks the list, and a blank name is skipped. The guard is a `:map:flat`, not the `:then` the ToDo engine uses: `:then` keeps its input when the run inside returns nothing, so a step that found nothing would offer its own name as a candidate.
+
+! One service, and year versions
+
+A delivery belongs to exactly one service. When a step finds several candidates, the year decides, in this order of preference: a year version whose title ends in one of the delivery's years (`X 2025` for a 2025 delivery), then candidates tagged with one of the delivery's years, then candidates with no year tag at all, then all of them. The title comes first because the base tiddler `X` is often tagged with the same years as its year version, so the tags alone cannot separate them. Services and initiatives that exist both as `X` and as `X 2024` therefore resolve to the version for the delivery's year. A step that finds a single candidate skips the year preference altogether. If the preference still leaves more than one, the rule takes the first by title, so the placement is stable, and `nhn-delivery-ambiguous` is true: Anomalier lists those deliveries for someone to retag.
+
+What counts as a service is `nhn-delivery-service-candidate`: the same test as `nhn-services` (a service type plus a division, and not a monthly review title) without the exclusion of archived services, which keeps history placed under the service it was written for. It is evaluated per tag, so the rule never has to compute the full service list.
+
+! Functions
+
+* `nhn-delivery-place` — the service or division a delivery is placed under, or nothing.
+* `nhn-delivery-service` / `nhn-delivery-division` — the place, when it is a service or a division respectively.
+* `nhn-delivery-tier` — the candidates the deciding step left after the year preference, as a title list. More than one means the delivery is ambiguous.
+* `nhn-delivery-ambiguous` — true when the deciding step could not narrow to one. `nhn-deliveries-ambiguous` is the set.
+* `nhn-delivery-group` / `nhn-delivery-group-sortkey` — the place as a group key for Sammendrag, with `(Uten tjeneste)` for an unplaced delivery. Services sort first, then divisions, then `(Uten tjeneste)`.
+* `nhn-delivery-parent` — the one tag the Leveranse form reads back as the delivery's parent: the first service tag, else the first result, else the first objective, else the first division. It follows the chain's order, so the form opens on the parent that decides the placement.
+* `nhn-parent-services` — for a chosen parent (`currentTiddler`), the services it leads to: itself if it is a service, a result's services through its objective, an objective's own services. The form uses the first to stamp the division and `TjenesteID`, and shows it before anything is created.
+* `nhn-parent-group` — the heading a parent appears under in the form's picker: `Tjeneste`, `Resultat`, `Målsetting` or `Divisjon`.

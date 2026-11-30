@@ -95,14 +95,16 @@ h.test("an unlinked fixture lands in the unlinked bucket, not under a service", 
 	assert.ok(unlinked.indexOf("Test Rapport Uten Tjeneste") !== -1);
 });
 
-h.test("the service list contains only real services, no blanks", function() {
+h.test("the section list holds only real services and divisions, no blanks", function() {
 	var w = h.fixtureWiki(),
 		svcs = w.filter("[function[nhn-report-services],[" + YEAR + "],[" + FROM + "],[" + TO + "]]"),
 		real = w.filter("[function[nhn-services]]");
 	assert.ok(svcs.length > 0, "no services found for the fixture period");
 	svcs.forEach(function(s) {
 		assert.ok(s !== "", "a blank service leaked into the report services");
-		assert.ok(real.indexOf(s) !== -1, "\"" + s + "\" is not a real service " +
+		// a section is a real service, or a division a delivery is placed under directly
+		assert.ok(real.indexOf(s) !== -1 || w.project("nhn-is-division", s).length > 0,
+			"\"" + s + "\" is neither a real service nor a division " +
 			"(the join must be against nhn-services, not any service-type tag)");
 	});
 });
@@ -194,7 +196,8 @@ h.test("the summary counts in the body agree with the sets", function() {
 		"period count in the report disagrees with the set");
 	assert.ok(html.indexOf("Antall leveranser uten tjenestekobling:</b> " + unlinked.length) !== -1,
 		"unlinked count in the report disagrees with the set");
-	assert.ok(html.indexOf("koblet til minst én tjeneste:</b> " + (set.length - unlinked.length)) !== -1,
+	var division = set.filter(function(t) { return w.project("nhn-delivery-division", t).length > 0; });
+	assert.ok(html.indexOf("koblet til en tjeneste:</b> " + (set.length - unlinked.length - division.length)) !== -1,
 		"linked count in the report disagrees with the set");
 });
 
@@ -318,15 +321,14 @@ h.test("the year picker fires the reset action on change", function() {
 		"the year select does not fire nhn-rapport-reset-months");
 });
 
-h.test("the page and the export template bind report-known-services", function() {
-	// Not a correctness requirement (the function falls back to computing
-	// nhn-services itself) but a pinned performance one: without the binding
-	// the join re-evaluates nhn-services per delivery per service, which took
-	// the full-year page from ~0.5s to ~14s when measured.
+h.test("the page and the export template bind report-by-place", function() {
+	// Not a correctness requirement (nhn-report-for falls back to computing
+	// from report-set) but a pinned performance one: without the map every
+	// section places every delivery again, which took the page from ~2s to ~7s.
 	var w = h.wiki();
 	["Leveranserapport", "$:/plugins/intertwingled-innovations/nhn/rapport/html-body"].forEach(function(t) {
-		assert.ok(w.$tw.wiki.getTiddlerText(t).indexOf("report-known-services={{{ [function[nhn-services]]") !== -1,
-			t + " does not bind report-known-services once");
+		assert.ok(w.$tw.wiki.getTiddlerText(t).indexOf("report-by-place={{{ [function[nhn-report-by-place],<report-set>]") !== -1,
+			t + " does not bind report-by-place once");
 	});
 });
 
