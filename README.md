@@ -102,6 +102,6 @@ Auto-loaded from `wiki/plugins/`; TiddlyWiki packs each folder into a plugin at 
 
 Of the brief's deliverables: **§3.1 simplified navigation**, **§3.2 guided creation and editing**, **§3.3 Excel/URL extracts**, **§3.4 delivery/OKR summaries**, **§3.5/§3.6 the review and OKR to-do lists** and **§3.7 periodisation and archiving** are done — every deliverable except the optional §3.8. Two things NHN added after the brief are done too: **normalised search** (D2) and the **Leveranserapport**, a board delivery report that downloads as a standalone HTML file.
 
-Remaining, in short: §3.8 access control and the deployment write-up (server-side, a document rather than a plugin task); bulk fixes for the data-quality classes still only diagnosed — two of the ten on the **Anomalier** page can now be fixed from it, the rest wait on NHN approving each class; and the service-owner data, which no service carries yet.
+Remaining, in short: §3.8 access control and the deployment write-up (server-side, a document rather than a plugin task; NHN run the Node.js server); and bulk fixes for the data-quality classes still only diagnosed — four of the sixteen on the **Anomalier** page can be fixed from it, the rest wait on NHN approving each class.
 
 See [docs/requirements.md](docs/requirements.md) for the deliverables and the reasoning behind the build order.
